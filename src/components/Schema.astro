@@ -1,0 +1,55 @@
+---
+import { getImage } from 'astro:assets';
+import { SITE_URL } from '../i18n/config.mjs';
+import { getContent, telNumber, isFilled } from '../i18n/content';
+import { photos, type PhotoId } from '../i18n/photos';
+import { finalPath, type Page } from '../i18n/paths';
+
+interface Props {
+  page: Page;
+}
+const { locale } = Astro.props.page;
+const { site, team, contacts, services } = getContent(locale);
+const abs = (path: string) => new URL(path, SITE_URL).href;
+const orgId = abs('/#organization');
+
+const locations = contacts.offices.map((office) => ({
+  '@type': 'Place',
+  name: `${site.brand}, ${office.city}`,
+  address: { '@type': 'PostalAddress', streetAddress: office.street, addressLocality: office.city, addressCountry: 'UA' },
+}));
+
+const people = await Promise.all(
+  team.members.map(async (m) => {
+    const img = await getImage({ src: photos[m.photo as PhotoId], width: 640, format: 'jpg' });
+    return {
+      '@type': 'Person',
+      name: m.name,
+      jobTitle: isFilled(m.role) ? m.role : undefined,
+      image: abs(img.src),
+      worksFor: { '@id': orgId },
+    };
+  }),
+);
+
+const graph = [
+  {
+    '@type': 'LegalService',
+    '@id': orgId,
+    name: site.name,
+    alternateName: site.brand,
+    url: abs(finalPath({ type: 'home', locale, variant: '' })),
+    image: abs('/images/og/og-default.jpg'),
+    logo: abs('/images/logo/yuraspekt-dark.png'),
+    telephone: contacts.phones.map(telNumber),
+    email: contacts.email,
+    address: locations[0].address,
+    location: locations,
+    sameAs: contacts.socials.map((s) => s.url).filter(Boolean),
+    knowsAbout: services.map((s) => s.title),
+  },
+  ...people,
+];
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" is:inline set:html={json} />

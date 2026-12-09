@@ -1,0 +1,12 @@
+/* Токены V2. На шаге 1 нейтральные (wireframe), дизайн задаётся на шаге 2. */
+[data-theme='v2'] {
+  --color-bg: #ffffff;
+  --color-surface: #f6f7f9;
+  --color-text: #17181a;
+  --color-muted: #4b5057;
+  --color-line: #d5d8dd;
+  --color-accent: #17181a;
+  --color-on-accent: #ffffff;
+  --color-footer-bg: #111214;
+  --color-footer-text: #e6e7e9;
+}

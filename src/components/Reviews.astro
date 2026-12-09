@@ -1,0 +1,26 @@
+---
+import { getContent } from '../i18n/content';
+import type { Page } from '../i18n/paths';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  page: Page;
+}
+const { site, reviews } = getContent(Astro.props.page.locale);
+---
+<section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <SectionHead id="reviews" {...site.sections.reviews} />
+    <ul class="grid grid--3">
+      {reviews.map((review) => (
+        <li class="card review">
+          <figure>
+            <p class="review__tag">{review.tag}</p>
+            <blockquote><p>{review.text}</p></blockquote>
+            <figcaption>{review.author}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

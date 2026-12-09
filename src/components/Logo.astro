@@ -1,0 +1,18 @@
+---
+import { getContent, type Locale } from '../i18n/content';
+
+interface Props {
+  href: string;
+  locale: Locale;
+  /** light = белый знак для тёмного фона */
+  tone?: 'light' | 'dark';
+  full?: boolean;
+}
+const { href, locale, tone = 'dark', full = false } = Astro.props;
+const { site } = getContent(locale);
+const src = `/images/logo/yuraspekt-${tone === 'light' ? 'white' : 'dark'}.png`;
+---
+<a class:list={['logo', { 'logo--full': full }]} href={href}>
+  <img class="logo__mark" src={src} alt="" width="389" height="955" />
+  <span class="logo__name">{full ? site.name : site.brand}</span>
+</a>

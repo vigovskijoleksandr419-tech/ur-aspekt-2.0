@@ -1,0 +1,18 @@
+---
+import Plus from '@lucide/astro/icons/plus';
+
+interface Props {
+  items: { q: string; a: string }[];
+  name?: string;
+}
+const { items, name = 'faq' } = Astro.props;
+---
+{items.map((item) => (
+  <details class="faq__item" name={name}>
+    <summary>
+      <span>{item.q}</span>
+      <Plus class="icon faq__icon" aria-hidden="true" />
+    </summary>
+    <p>{item.a}</p>
+  </details>
+))}

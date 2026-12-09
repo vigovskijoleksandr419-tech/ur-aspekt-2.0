@@ -1,0 +1,48 @@
+---
+import { FINAL_VARIANT } from '../i18n/config.mjs';
+import { getContent, telHref } from '../i18n/content';
+import { pagePath, type Page } from '../i18n/paths';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+import QuickLinks from './QuickLinks.astro';
+import Socials from './Socials.astro';
+
+interface Props {
+  page: Page;
+  logoTone?: 'light' | 'dark';
+}
+const { page, logoTone = 'light' } = Astro.props;
+const { site, contacts } = getContent(page.locale);
+const year = new Date().getFullYear();
+// У общих страниц демо-режима нет своего дизайна, поэтому «домой» ведёт к выбору.
+const home = page.variant ? pagePath({ ...page, type: 'home' }) : '/';
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <Logo href={home} locale={page.locale} tone={logoTone} full />
+      <Socials locale={page.locale} />
+      <LangSwitch page={page} />
+    </div>
+    <div class="footer__contacts">
+      <p class="footer__title">{site.ui.contacts}</p>
+      <ul>
+        {contacts.phones.map((phone) => <li><a href={telHref(phone)}>{phone}</a></li>)}
+        <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+      </ul>
+      <p class="footer__title">{site.ui.offices}</p>
+      <ul>
+        {contacts.offices.map((o) => <li>{o.cityLine}, {o.street}</li>)}
+      </ul>
+    </div>
+    {(page.type === 'home' || page.type === 'service') && <QuickLinks page={page} landmark={page.type !== 'service'} />}
+  </div>
+  <div class="container footer__legal">
+    <p>{site.footer.disclaimer}</p>
+    <ul class="footer__links">
+      <li>© {year} {site.name}</li>
+      <li><a href={pagePath({ ...page, type: 'privacy' })}>{site.ui.privacy}</a></li>
+      {!FINAL_VARIANT && <li><a href="/">{site.ui.variants}</a></li>}
+    </ul>
+  </div>
+</footer>

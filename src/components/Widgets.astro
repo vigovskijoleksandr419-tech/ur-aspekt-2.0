@@ -1,0 +1,44 @@
+---
+import ArrowUp from '@lucide/astro/icons/arrow-up';
+import Mail from '@lucide/astro/icons/mail';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import Phone from '@lucide/astro/icons/phone';
+import Send from '@lucide/astro/icons/send';
+import { getContent, telHref, type Locale } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { site, contacts } = getContent(Astro.props.locale);
+const { ui } = site;
+const messengers = [
+  { label: 'Viber', url: contacts.messengers.viber, Icon: MessageCircle },
+  { label: 'Telegram', url: contacts.messengers.telegram, Icon: Send },
+];
+---
+<details class="widget" data-widget>
+  <summary class="widget__toggle">
+    <MessageCircle class="icon" aria-hidden="true" />
+    <span>{ui.widget}</span>
+  </summary>
+  <ul class="widget__list">
+    {contacts.phones.map((phone) => (
+      <li><a href={telHref(phone)}><Phone class="icon" aria-hidden="true" /><span><span class="visually-hidden">{ui.call}: </span>{phone}</span></a></li>
+    ))}
+    {messengers.map(({ label, url, Icon }) => (
+      <li>
+        {url
+          ? <a href={url}><Icon class="icon" aria-hidden="true" /><span>{label}</span></a>
+          : <span class="widget__empty"><Icon class="icon" aria-hidden="true" /><span>{label}: [ЗАПОЛНИТЬ]</span></span>}
+      </li>
+    ))}
+    <li><a href={`mailto:${contacts.email}`}><Mail class="icon" aria-hidden="true" /><span>{ui.writeEmail}</span></a></li>
+  </ul>
+</details>
+<a class="to-top" href="#top" data-to-top>
+  <ArrowUp class="icon" aria-hidden="true" />
+  <span class="visually-hidden">{ui.toTop}</span>
+</a>
+<script>
+  import '../scripts/widgets';
+</script>

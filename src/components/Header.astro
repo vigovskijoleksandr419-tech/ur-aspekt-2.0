@@ -1,0 +1,46 @@
+---
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+import { getContent, telHref } from '../i18n/content';
+import { pagePath, type Page } from '../i18n/paths';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  page: Page;
+  logoTone?: 'light' | 'dark';
+  /** Порядок пунктов меню под порядок секций варианта. */
+  order?: string[];
+}
+const { page, logoTone, order } = Astro.props;
+const { site, contacts } = getContent(page.locale);
+const nav = order ? order.flatMap((id) => site.nav.filter((item) => item.id === id)) : site.nav;
+const home = pagePath({ ...page, type: 'home' });
+const base = page.type === 'home' ? '' : home;
+const contactsHref = page.type === 'home' || page.type === 'service' ? '#contacts' : `${home}#contacts`;
+---
+<header class="header" data-header>
+  <div class="container header__inner">
+    <Logo href={page.type === 'home' ? '#top' : home} locale={page.locale} tone={logoTone} />
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" data-burger>
+      <Menu class="icon burger__open" aria-hidden="true" />
+      <X class="icon burger__close" aria-hidden="true" />
+      <span class="visually-hidden">{site.ui.menu}</span>
+    </button>
+    <div class="header__menu" id="site-menu">
+      <nav aria-label={site.ui.mainNav}>
+        <ul class="header__nav">
+          {nav.map((item) => <li><a href={`${base}#${item.id}`}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <ul class="header__phones" aria-label={site.ui.phones}>
+        {contacts.phones.map((phone) => <li><a href={telHref(phone)}>{phone}</a></li>)}
+      </ul>
+      <LangSwitch page={page} />
+      <a class="btn btn--primary header__cta" href={contactsHref}>{site.ui.consult}</a>
+    </div>
+  </div>
+</header>
+<script>
+  import '../scripts/menu';
+</script>

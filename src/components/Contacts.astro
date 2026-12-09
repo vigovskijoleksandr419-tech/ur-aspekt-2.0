@@ -1,0 +1,36 @@
+---
+import Mail from '@lucide/astro/icons/mail';
+import Phone from '@lucide/astro/icons/phone';
+import { getContent, telHref } from '../i18n/content';
+import type { Page } from '../i18n/paths';
+import ContactForm from './ContactForm.astro';
+import MapEmbed from './MapEmbed.astro';
+import SectionHead from './SectionHead.astro';
+import Socials from './Socials.astro';
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+const { site, contacts } = getContent(page.locale);
+---
+<section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+  <div class="container">
+    <SectionHead id="contacts" {...site.sections.contacts} />
+    <div class="contacts__layout">
+      <ContactForm page={page} />
+      <div class="contacts__info">
+        <ul class="contacts__list">
+          {contacts.phones.map((phone) => (
+            <li><Phone class="icon" aria-hidden="true" /><a href={telHref(phone)}>{phone}</a></li>
+          ))}
+          <li><Mail class="icon" aria-hidden="true" /><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+        </ul>
+        <Socials locale={page.locale} />
+      </div>
+    </div>
+    <div class="grid grid--2 offices">
+      {contacts.offices.map((office) => <MapEmbed locale={page.locale} office={office} />)}
+    </div>
+  </div>
+</section>

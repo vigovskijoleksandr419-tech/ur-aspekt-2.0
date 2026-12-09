@@ -1,0 +1,28 @@
+---
+import { getContent } from '../i18n/content';
+import { pagePath, type Page } from '../i18n/paths';
+
+interface Props {
+  page: Page;
+  /** false, если такой же блок навигации на странице уже есть. */
+  landmark?: boolean;
+}
+const { page, landmark = true } = Astro.props;
+const { site } = getContent(page.locale);
+const { quickLinks } = site;
+const home = pagePath({ ...page, type: 'home' });
+const Wrapper = landmark ? 'nav' : 'div';
+---
+<Wrapper class="quick" aria-label={landmark ? quickLinks.title : undefined}>
+  <p class="quick__title">{quickLinks.title}</p>
+  <ul class="quick__list">
+    {quickLinks.items.map((item) => (
+      <li>
+        <a href={pagePath({ ...page, type: 'service', serviceId: item.service })} aria-current={page.serviceId === item.service ? 'page' : undefined}>
+          {item.label}
+        </a>
+      </li>
+    ))}
+    <li><a href={`${page.type === 'home' ? '' : home}#services`}>{quickLinks.other}</a></li>
+  </ul>
+</Wrapper>

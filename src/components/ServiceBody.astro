@@ -1,0 +1,48 @@
+---
+import { getContent } from '../i18n/content';
+import { icons } from '../i18n/icons';
+import { pagePath, type Page } from '../i18n/paths';
+import Accordion from './Accordion.astro';
+import ContactForm from './ContactForm.astro';
+import QuickLinks from './QuickLinks.astro';
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+const { site, services } = getContent(page.locale);
+const service = services.find((s) => s.id === page.serviceId)!;
+const Icon = icons[service.icon];
+const home = pagePath({ ...page, type: 'home' });
+---
+<div class="section service-page">
+  <div class="container service-page__layout">
+    <article class="service-page__main">
+      <p class="crumbs"><a href={home}>{site.ui.home}</a> / <a href={`${home}#services`}>{site.ui.allServices}</a></p>
+      <header class="service-page__head">
+        <span class="service__icon"><Icon class="icon" aria-hidden="true" /></span>
+        <div>
+          <h1>{service.title}</h1>
+          <p class="service-page__subtitle">{service.subtitle}</p>
+        </div>
+      </header>
+      <div class="prose">
+        {service.full.map((text) => <p>{text}</p>)}
+        <h2>{site.ui.help}</h2>
+        <ul>
+          {service.help.map((item) => <li>{item}</li>)}
+        </ul>
+        <h2>{site.ui.serviceFaq}</h2>
+      </div>
+      <div class="faq">
+        <Accordion items={service.faq} name="service-faq" />
+      </div>
+    </article>
+    <aside class="service-page__side">
+      <QuickLinks page={page} />
+    </aside>
+  </div>
+  <div class="container container--narrow service-page__form" id="contacts">
+    <ContactForm page={page} />
+  </div>
+</div>

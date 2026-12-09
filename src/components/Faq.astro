@@ -1,0 +1,17 @@
+---
+import { getContent } from '../i18n/content';
+import type { Page } from '../i18n/paths';
+import Accordion from './Accordion.astro';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  page: Page;
+}
+const { site, faq } = getContent(Astro.props.page.locale);
+---
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container container--narrow">
+    <SectionHead id="faq" {...site.sections.faq} />
+    <Accordion items={faq} />
+  </div>
+</section>

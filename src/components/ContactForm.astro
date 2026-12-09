@@ -1,0 +1,49 @@
+---
+import { getContent } from '../i18n/content';
+import { pagePath, type Page } from '../i18n/paths';
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+const { site, services } = getContent(page.locale);
+// Значение темы всегда на украинском, чтобы письма с заявками были единообразны.
+const ukTitles = getContent('uk').services;
+const { form, ui } = site;
+---
+<form class="form" name="consultation" method="POST" action={pagePath({ ...page, type: 'thanks' })} data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="consultation" />
+  <input type="hidden" name="language" value={page.locale} />
+  <input type="hidden" name="design" value={page.variant} />
+  <p hidden>
+    <label>{form.honeypot}: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <h3 class="form__title">{form.title}</h3>
+  <label class="field">
+    <span>{form.name}</span>
+    <input type="text" name="name" autocomplete="name" required />
+  </label>
+  <label class="field">
+    <span>{form.phone}</span>
+    <input type="tel" name="phone" autocomplete="tel" required />
+  </label>
+  <label class="field">
+    <span>{form.topic}</span>
+    <select name="topic">
+      {services.map((s, i) => <option value={ukTitles[i].title} selected={s.id === page.serviceId}>{s.title}</option>)}
+      <option value="Інше питання" selected={!page.serviceId}>{form.topicOther}</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>{form.message}</span>
+    <textarea name="message" rows="4"></textarea>
+  </label>
+  <div class="form__consent">
+    <label>
+      <input type="checkbox" name="consent" required />
+      <span>{form.consent}</span>
+    </label>
+    <a href={pagePath({ ...page, type: 'privacy' })}>{ui.privacy}</a>
+  </div>
+  <button class="btn btn--primary" type="submit">{form.submit}</button>
+</form>

@@ -1,0 +1,17 @@
+---
+import { getContent, type Locale } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { site, contacts } = getContent(Astro.props.locale);
+---
+<ul class="socials" aria-label={site.ui.socials}>
+  {contacts.socials.map((social) => (
+    <li>
+      {social.url
+        ? <a href={social.url} rel="noopener" target="_blank">{social.label}</a>
+        : <span title={`[ЗАПОЛНИТЬ] ${site.ui.notSet}`}>{social.label}</span>}
+    </li>
+  ))}
+</ul>

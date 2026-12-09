@@ -1,0 +1,23 @@
+---
+import { getContent } from '../i18n/content';
+import { pagePath, type Page } from '../i18n/paths';
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+const { site } = getContent(page.locale);
+const langs = [
+  { locale: 'ru', label: 'РУС', name: 'Русский' },
+  { locale: 'uk', label: 'УКР', name: 'Українська' },
+] as const;
+---
+<ul class="lang" aria-label={site.ui.language}>
+  {langs.map((l) => (
+    <li>
+      <a href={pagePath({ ...page, locale: l.locale })} hreflang={l.locale} lang={l.locale} title={l.name} aria-current={page.locale === l.locale ? 'true' : undefined}>
+        {l.label}
+      </a>
+    </li>
+  ))}
+</ul>

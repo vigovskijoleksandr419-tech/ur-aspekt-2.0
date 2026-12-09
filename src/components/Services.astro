@@ -1,0 +1,45 @@
+---
+import { getContent } from '../i18n/content';
+import { icons } from '../i18n/icons';
+import { pagePath, type Page } from '../i18n/paths';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+const { site, services } = getContent(page.locale);
+---
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <SectionHead id="services" {...site.sections.services} />
+    <div class="filter" role="group" aria-label={site.ui.filter} data-filter>
+      {site.categories.map((cat) => (
+        <button class="filter__button" type="button" data-category={cat.id} aria-pressed={cat.id === 'all' ? 'true' : 'false'}>
+          {cat.label}
+        </button>
+      ))}
+    </div>
+    <p class="visually-hidden" role="status" data-filter-status data-label={site.ui.shown}></p>
+    <ul class="grid grid--3 services__list">
+      {services.map((service) => {
+        const Icon = icons[service.icon];
+        return (
+          <li class="service" data-category={service.category}>
+            <a class="service__link" href={pagePath({ ...page, type: 'service', serviceId: service.id })}>
+              <span class="service__icon"><Icon class="icon" aria-hidden="true" /></span>
+              <span class="service__body">
+                <h3 class="service__title">{service.title}</h3>
+                <span class="service__sep"> — </span>
+                <span class="service__subtitle">{service.subtitle}</span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+<script>
+  import '../scripts/filter';
+</script>

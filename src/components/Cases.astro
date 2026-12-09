@@ -1,0 +1,32 @@
+---
+import { getContent } from '../i18n/content';
+import type { Page } from '../i18n/paths';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  page: Page;
+}
+const { site } = getContent(Astro.props.page.locale);
+const { ui } = site;
+---
+<section class="section cases" id="cases" aria-labelledby="cases-title">
+  <div class="container">
+    <SectionHead id="cases" {...site.sections.cases} />
+    <ul class="grid grid--2">
+      {site.cases.map((item) => (
+        <li class="card case">
+          <p class="case__tag">{item.tag}</p>
+          <h3>{item.title}</h3>
+          <dl>
+            <dt>{ui.caseSituation}</dt>
+            <dd>{item.situation}</dd>
+            <dt>{ui.caseAction}</dt>
+            <dd>{item.action}</dd>
+            <dt>{ui.caseResult}</dt>
+            <dd>{item.result}</dd>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

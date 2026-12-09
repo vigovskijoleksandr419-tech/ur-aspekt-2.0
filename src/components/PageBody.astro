@@ -1,0 +1,34 @@
+---
+import type { Page } from '../i18n/paths';
+import About from './About.astro';
+import Cases from './Cases.astro';
+import Contacts from './Contacts.astro';
+import Faq from './Faq.astro';
+import Hero from './Hero.astro';
+import Process from './Process.astro';
+import Reviews from './Reviews.astro';
+import ServiceBody from './ServiceBody.astro';
+import Services from './Services.astro';
+import Team from './Team.astro';
+import TextBody from './TextBody.astro';
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+---
+{page.type === 'service' && <ServiceBody page={page} />}
+{(page.type === 'privacy' || page.type === 'thanks') && <TextBody page={page} />}
+{page.type === 'home' && (
+  <>
+    <Hero page={page} />
+    <Services page={page} />
+    <About page={page} />
+    <Team page={page} />
+    <Process page={page} />
+    <Cases page={page} />
+    <Reviews page={page} />
+    <Faq page={page} />
+    <Contacts page={page} />
+  </>
+)}
