@@ -1,0 +1,17 @@
+---
+import { getContent } from '../lib/content';
+import SectionHead from './SectionHead.astro';
+
+const { site, faq } = getContent(Astro.currentLocale);
+---
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container container--narrow">
+    <SectionHead id="faq" {...site.sections.faq} />
+    {faq.map((item) => (
+      <details class="faq__item" name="faq">
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

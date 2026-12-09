@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+import { getContent } from '../lib/content';
+
+const { site } = getContent(Astro.currentLocale);
+---
+<BaseLayout {...site.seo.privacy}>
+  <header class="header">
+    <div class="container header__inner"><Logo href="/" /></div>
+  </header>
+  <main id="main" class="section" tabindex="-1">
+    <div class="container container--narrow">
+      <h1>{site.privacy.title}</h1>
+      {site.privacy.sections.map((s) => (
+        <section>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+        </section>
+      ))}
+      <p><a href="/">{site.ui.home}</a></p>
+    </div>
+  </main>
+</BaseLayout>

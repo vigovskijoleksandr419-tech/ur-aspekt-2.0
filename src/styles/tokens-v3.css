@@ -1,0 +1,10 @@
+/* Токены темы V3. Пока нейтральные (wireframe), значения задаются на шаге 2. */
+[data-theme='v3'] {
+  --color-bg: #ffffff;
+  --color-surface: #f4f5f6;
+  --color-text: #1f2937;
+  --color-muted: #4b5563;
+  --color-line: #cfd3d8;
+  --color-accent: #1f2937;
+  --color-on-accent: #ffffff;
+}

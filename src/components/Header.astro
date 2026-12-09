@@ -1,0 +1,27 @@
+---
+import { getContent, phoneHref } from '../lib/content';
+import Logo from './Logo.astro';
+
+const { site, contacts } = getContent(Astro.currentLocale);
+---
+<header class="header" data-header>
+  <div class="container header__inner">
+    <Logo href="#top" />
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" data-burger>
+      <span class="burger__icon" aria-hidden="true"></span>
+      <span class="visually-hidden">{site.ui.menu}</span>
+    </button>
+    <div class="header__menu" id="site-menu">
+      <nav aria-label={site.ui.mainNav}>
+        <ul class="header__nav">
+          {site.nav.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="header__phone" href={phoneHref(contacts.phone)}>{contacts.phone}</a>
+      <a class="btn btn--primary header__cta" href="#contacts">{site.ui.consult}</a>
+    </div>
+  </div>
+</header>
+<script>
+  import '../scripts/menu';
+</script>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getContent } from '../lib/content';
+
+const { site } = getContent(Astro.currentLocale);
+const variants = [
+  { href: '/v1/', title: 'Вариант 1', text: 'Классика / Престиж' },
+  { href: '/v2/', title: 'Вариант 2', text: 'Современный минимализм' },
+  { href: '/v3/', title: 'Вариант 3', text: 'Смелый / Корпоративный' },
+];
+---
+<BaseLayout {...site.seo.choice}>
+  <main id="main" class="section" tabindex="-1">
+    <div class="container">
+      <h1>{site.name}: выберите вариант дизайна</h1>
+      <ul class="grid grid--3">
+        {variants.map((v) => (
+          <li class="card choice">
+            <div class="choice__preview" aria-hidden="true">Превью</div>
+            <h2><a class="choice__link" href={v.href}>{v.title}</a></h2>
+            <p>{v.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getContent } from '../lib/content';
+
+const { site } = getContent(Astro.currentLocale);
+---
+<BaseLayout {...site.seo.notFound} noindex>
+  <main id="main" class="section message" tabindex="-1">
+    <div class="container container--narrow">
+      <h1>{site.notFound.title}</h1>
+      <p>{site.notFound.text}</p>
+      <p><a class="btn btn--primary" href="/">{site.ui.home}</a></p>
+    </div>
+  </main>
+</BaseLayout>

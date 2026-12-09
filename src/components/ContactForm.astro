@@ -1,0 +1,47 @@
+---
+import { getContent } from '../lib/content';
+
+interface Props {
+  variant: string;
+}
+const { site, services } = getContent(Astro.currentLocale);
+const { form } = site;
+---
+<form class="form" name="consultation" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="consultation" />
+  <input type="hidden" name="variant" value={Astro.props.variant} />
+  <p hidden>
+    <label>Не заполняйте это поле: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <label class="field">
+    <span>{form.name}</span>
+    <input type="text" name="name" autocomplete="name" required />
+  </label>
+  <label class="field">
+    <span>{form.phone}</span>
+    <input type="tel" name="phone" autocomplete="tel" required />
+  </label>
+  <label class="field">
+    <span>{form.email}</span>
+    <input type="email" name="email" autocomplete="email" />
+  </label>
+  <label class="field">
+    <span>{form.topic}</span>
+    <select name="topic">
+      <option value="">{form.topicEmpty}</option>
+      {services.map((s) => <option value={s.id}>{s.title}</option>)}
+    </select>
+  </label>
+  <label class="field">
+    <span>{form.message}</span>
+    <textarea name="message" rows="4"></textarea>
+  </label>
+  <div class="form__consent">
+    <label>
+      <input type="checkbox" name="consent" required />
+      <span>{form.consent}</span>
+    </label>
+    <a href="/privacy/">{form.consentLink}</a>
+  </div>
+  <button class="btn btn--primary" type="submit">{form.submit}</button>
+</form>

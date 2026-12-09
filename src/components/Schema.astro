@@ -1,0 +1,41 @@
+---
+import { getImage } from 'astro:assets';
+import { getContent, isFilled } from '../lib/content';
+import { photos, type PhotoId } from '../lib/photos';
+
+const { site, team, contacts, services } = getContent(Astro.currentLocale);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const filled = (value: string) => (isFilled(value) ? value : undefined);
+const orgId = `${url}#organization`;
+
+const people = await Promise.all(
+  team.members.map(async (m) => {
+    const img = await getImage({ src: photos[m.photo as PhotoId], width: 640, format: 'jpg' });
+    return {
+      '@type': 'Person',
+      name: m.name,
+      jobTitle: filled(m.role),
+      image: new URL(img.src, Astro.site).href,
+      worksFor: { '@id': orgId },
+    };
+  }),
+);
+
+const graph = [
+  {
+    '@type': 'LegalService',
+    '@id': orgId,
+    name: site.name,
+    url,
+    image: new URL('/images/og/og-default.jpg', Astro.site).href,
+    telephone: filled(contacts.phone),
+    email: filled(contacts.email),
+    address: filled(contacts.address),
+    areaServed: filled(site.city),
+    knowsAbout: services.map((s) => s.title),
+  },
+  ...people,
+];
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" is:inline set:html={json} />

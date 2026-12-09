@@ -1,0 +1,24 @@
+---
+import { getContent } from '../lib/content';
+
+const { site } = getContent(Astro.currentLocale);
+const { hero } = site;
+---
+<section class="section hero" aria-labelledby="hero-title">
+  <div class="container">
+    <h1 id="hero-title">{hero.title}</h1>
+    <p class="hero__subtitle">{hero.subtitle}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#contacts">{hero.primaryCta}</a>
+      <a class="btn" href="#services">{hero.secondaryCta}</a>
+    </div>
+    <ul class="stats">
+      {hero.stats.map((stat) => (
+        <li class="stats__item">
+          <span class="stats__value">{stat.value}</span>
+          <span class="stats__label">{stat.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

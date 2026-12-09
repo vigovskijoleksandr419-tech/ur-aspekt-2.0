@@ -1,0 +1,28 @@
+---
+import { getContent } from '../lib/content';
+import SectionHead from './SectionHead.astro';
+
+const { site } = getContent(Astro.currentLocale);
+const { ui } = site;
+---
+<section class="section cases" id="cases" aria-labelledby="cases-title">
+  <div class="container">
+    <SectionHead id="cases" {...site.sections.cases} />
+    <ul class="grid grid--2">
+      {site.cases.map((item) => (
+        <li class="card case">
+          <p class="case__figure">{item.figure}</p>
+          <h3>{item.title}</h3>
+          <dl>
+            <dt>{ui.caseSituation}</dt>
+            <dd>{item.situation}</dd>
+            <dt>{ui.caseAction}</dt>
+            <dd>{item.action}</dd>
+            <dt>{ui.caseResult}</dt>
+            <dd>{item.result}</dd>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

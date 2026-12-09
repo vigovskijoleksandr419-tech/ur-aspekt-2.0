@@ -1,0 +1,12 @@
+---
+import { getContent } from '../lib/content';
+
+interface Props {
+  href: string;
+}
+const { site } = getContent(Astro.currentLocale);
+---
+<a class="logo" href={Astro.props.href}>
+  <span class="logo__mark" aria-hidden="true"></span>
+  <span class="logo__name">{site.name}</span>
+</a>

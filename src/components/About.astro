@@ -1,0 +1,19 @@
+---
+import { getContent } from '../lib/content';
+import SectionHead from './SectionHead.astro';
+
+const { site } = getContent(Astro.currentLocale);
+---
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <SectionHead id="about" {...site.sections.about} />
+    <ul class="grid grid--2">
+      {site.advantages.map((item) => (
+        <li class="card advantage">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

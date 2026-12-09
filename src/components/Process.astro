@@ -1,0 +1,20 @@
+---
+import { getContent } from '../lib/content';
+import SectionHead from './SectionHead.astro';
+
+const { site } = getContent(Astro.currentLocale);
+---
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <SectionHead id="process" {...site.sections.process} />
+    <ol class="grid steps">
+      {site.process.map((step, i) => (
+        <li class="card step">
+          <span class="step__num" aria-hidden="true">{i + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
