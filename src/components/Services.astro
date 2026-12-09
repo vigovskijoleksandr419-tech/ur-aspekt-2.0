@@ -1,5 +1,5 @@
 ---
-import { getContent } from '../lib/content';
+import { getContent, heading } from '../lib/content';
 import { serviceIcons } from '../lib/icons';
 import SectionHead from './SectionHead.astro';
 
@@ -14,7 +14,7 @@ const { site, services } = getContent(Astro.currentLocale);
         return (
           <li class="card service" id={`service-${service.id}`}>
             <Icon class="icon service__icon" aria-hidden="true" />
-            <h3>{service.title}</h3>
+            <h3>{heading(service, Astro.url)}</h3>
             <p class="service__text">{service.text}</p>
             <ul class="service__list">
               {service.items.map((item) => <li>{item}</li>)}

@@ -1,5 +1,5 @@
 ---
-import { getContent } from '../lib/content';
+import { formal, getContent, heading } from '../lib/content';
 import Photo from './Photo.astro';
 
 interface Props {
@@ -14,8 +14,8 @@ const { hero } = site;
 <section class="section hero" aria-labelledby="hero-title">
   <div class="container hero__inner">
     <div class="hero__copy">
-      <h1 id="hero-title">{hero.title}</h1>
-      <p class="hero__subtitle">{hero.subtitle}</p>
+      <h1 id="hero-title">{heading(hero, Astro.url)}</h1>
+      <p class="hero__subtitle">{formal(Astro.url, hero.subtitle, hero.subtitleFormal)}</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="#contacts">{hero.primaryCta}</a>
         <a class="btn" href="#services">{hero.secondaryCta}</a>

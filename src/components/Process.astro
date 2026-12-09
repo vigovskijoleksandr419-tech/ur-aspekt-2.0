@@ -1,5 +1,5 @@
 ---
-import { getContent } from '../lib/content';
+import { getContent, heading } from '../lib/content';
 import SectionHead from './SectionHead.astro';
 
 const { site } = getContent(Astro.currentLocale);
@@ -11,7 +11,7 @@ const { site } = getContent(Astro.currentLocale);
       {site.process.map((step, i) => (
         <li class="card step">
           <span class="step__num" aria-hidden="true">{i + 1}</span>
-          <h3>{step.title}</h3>
+          <h3>{heading(step, Astro.url)}</h3>
           <p>{step.text}</p>
         </li>
       ))}

@@ -13,6 +13,7 @@ const { site, reviews } = getContent(Astro.currentLocale);
         <li class="card review">
           <figure>
             <Quote class="icon review__icon" aria-hidden="true" />
+            <p class="review__tag">{review.tag}</p>
             <blockquote><p>{review.text}</p></blockquote>
             <figcaption>
               <span class="review__author">{review.author}</span>

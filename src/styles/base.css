@@ -104,6 +104,9 @@ main:focus { outline: none; }
 .member__photo { display: block; }
 .member__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
 .step__num { display: block; }
+.case__tag, .review__tag { font-size: 0.85rem; color: var(--color-muted); margin-bottom: 0.75rem; }
+.case__figure-label { font-size: 0.95rem; color: var(--color-muted); }
+.form__hint { margin: 0; font-size: 0.9rem; color: var(--color-muted); }
 .review figure { margin: 0; }
 .review__author, .review__context { display: block; }
 

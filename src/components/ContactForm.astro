@@ -11,7 +11,7 @@ const { form } = site;
   <input type="hidden" name="form-name" value="consultation" />
   <input type="hidden" name="variant" value={Astro.props.variant} />
   <p hidden>
-    <label>Не заполняйте это поле: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    <label>{form.honeypot}: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
   </p>
   <label class="field">
     <span>{form.name}</span>
@@ -29,13 +29,14 @@ const { form } = site;
     <span>{form.topic}</span>
     <select name="topic">
       <option value="">{form.topicEmpty}</option>
-      {services.map((s) => <option value={s.id}>{s.title}</option>)}
+      {services.map((s) => <option value={s.title}>{s.title}</option>)}
     </select>
   </label>
   <label class="field">
     <span>{form.message}</span>
     <textarea name="message" rows="4"></textarea>
   </label>
+  <p class="form__hint">{form.hint}</p>
   <div class="form__consent">
     <label>
       <input type="checkbox" name="consent" required />

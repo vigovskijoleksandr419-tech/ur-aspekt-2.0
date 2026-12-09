@@ -1,12 +1,16 @@
 ---
+import { formal, heading } from '../lib/content';
+
 interface Props {
   id: string;
   title: string;
-  lead?: string;
+  titleShort?: string;
+  lead: string;
+  leadFormal?: string;
 }
-const { id, title, lead } = Astro.props;
+const { id, lead, leadFormal } = Astro.props;
 ---
 <div class="section__head">
-  <h2 id={`${id}-title`}>{title}</h2>
-  {lead && <p class="section__lead">{lead}</p>}
+  <h2 id={`${id}-title`}>{heading(Astro.props, Astro.url)}</h2>
+  <p class="section__lead">{formal(Astro.url, lead, leadFormal)}</p>
 </div>

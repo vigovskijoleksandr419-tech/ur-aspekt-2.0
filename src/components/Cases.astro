@@ -1,5 +1,5 @@
 ---
-import { getContent } from '../lib/content';
+import { getContent, heading } from '../lib/content';
 import SectionHead from './SectionHead.astro';
 
 const { site } = getContent(Astro.currentLocale);
@@ -11,8 +11,10 @@ const { ui } = site;
     <ul class="grid grid--2">
       {site.cases.map((item) => (
         <li class="card case">
+          <p class="case__tag">{item.tag}</p>
           <p class="case__figure">{item.figure}</p>
-          <h3>{item.title}</h3>
+          <p class="case__figure-label">{item.figureLabel}</p>
+          <h3>{heading(item, Astro.url)}</h3>
           <dl>
             <dt>{ui.caseSituation}</dt>
             <dd>{item.situation}</dd>

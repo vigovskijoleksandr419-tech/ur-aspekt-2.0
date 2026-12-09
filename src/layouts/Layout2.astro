@@ -10,7 +10,7 @@ import '../styles/theme-v2.css';
 
 const { site } = getContent(Astro.currentLocale);
 ---
-<BaseLayout theme="v2" title={site.seo.home.title} description={site.seo.home.description}>
+<BaseLayout theme="v2" {...site.seo.home}>
   <Schema slot="head" />
   <Header order={['team', 'services', 'about', 'cases', 'faq', 'contacts']} />
   <main id="main" tabindex="-1">
