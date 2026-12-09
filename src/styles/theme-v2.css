@@ -1,7 +1,7 @@
 /* V2: воздух, крупный гротеск, мягкие формы, команда «стоит» прямо на странице. */
 [data-theme='v2'] {
   h1, h2, h3 { font-weight: 800; letter-spacing: -0.035em; }
-  h1 { font-size: clamp(2.5rem, 8.5vw, 7rem); line-height: 0.98; margin: 0; }
+  h1 { font-size: clamp(2.5rem, 6.2vw, 5.25rem); line-height: 1; margin: 0; }
   h2 { font-size: clamp(2.25rem, 5.5vw, 4.5rem); line-height: 1.02; }
   h3 { font-size: 1.5rem; letter-spacing: -0.02em; }
 
@@ -24,7 +24,7 @@
   .hero__inner { width: 100%; }
   .hero__copy, .stats { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
   .hero__copy { display: grid; gap: 1.5rem; }
-  .hero h1 { max-width: 14ch; }
+  .hero h1 { max-width: 17ch; }
   .hero__subtitle { max-width: 26rem; margin: 0; font-size: 1.2rem; color: var(--color-muted); }
   .hero__actions { margin-top: 0; }
   @media (min-width: 1000px) {
