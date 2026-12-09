@@ -1,0 +1,14 @@
+---
+import PageBody from '../components/PageBody.astro';
+import { variantPaths } from '../i18n/paths';
+import Layout from '../layouts/Layout3.astro';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return variantPaths('v3');
+}
+const { page } = Astro.props;
+---
+<Layout page={page}>
+  <PageBody page={page} />
+</Layout>

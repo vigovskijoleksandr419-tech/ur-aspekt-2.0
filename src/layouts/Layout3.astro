@@ -1,0 +1,12 @@
+---
+import type { Page } from '../i18n/paths';
+import SiteLayout from './SiteLayout.astro';
+import '../styles/tokens-v3.css';
+
+interface Props {
+  page: Page;
+}
+---
+<SiteLayout page={Astro.props.page} theme="v3" footerTone="light">
+  <slot />
+</SiteLayout>

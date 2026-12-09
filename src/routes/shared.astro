@@ -1,0 +1,28 @@
+---
+import Footer from '../components/Footer.astro';
+import Logo from '../components/Logo.astro';
+import LangSwitch from '../components/LangSwitch.astro';
+import TextBody from '../components/TextBody.astro';
+import { getContent } from '../i18n/content';
+import { sharedPaths, type Page } from '../i18n/paths';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return sharedPaths();
+}
+const page = Astro.props.page as Page;
+const { site } = getContent(page.locale);
+---
+<BaseLayout {...site.seo[page.type as 'privacy' | 'thanks']} page={page} noindex={page.type === 'thanks'}>
+  <header class="header">
+    <div class="container header__inner">
+      <Logo href="/" locale={page.locale} />
+      <LangSwitch page={page} />
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <TextBody page={page} />
+  </main>
+  <Footer page={page} />
+</BaseLayout>
