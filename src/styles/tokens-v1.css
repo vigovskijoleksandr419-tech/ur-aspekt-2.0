@@ -1,10 +1,22 @@
-/* Токены темы V1. Пока нейтральные (wireframe), значения задаются на шаге 2. */
+/* V1 «Классика / Престиж»: чернильно-синий, латунь, тёплый белый. */
 [data-theme='v1'] {
-  --color-bg: #ffffff;
-  --color-surface: #f4f5f6;
-  --color-text: #1f2937;
-  --color-muted: #4b5563;
-  --color-line: #cfd3d8;
-  --color-accent: #1f2937;
-  --color-on-accent: #ffffff;
+  --navy: #12213a;
+  --navy-deep: #0c172b;
+  --brass: #c7a45c;
+  --brass-ink: #755a1e;
+  --ivory: #faf7f0;
+  --parchment: #f0e9da;
+  --color-bg: var(--ivory);
+  --color-surface: var(--parchment);
+  --color-text: #1b2437;
+  --color-muted: #4d566a;
+  --color-line: #d8ccb0;
+  --color-accent: var(--navy);
+  --color-on-accent: var(--ivory);
+  --color-field-border: #8a7c58;
+  --focus: #96742a;
+  --font-display: 'Cormorant Garamond Variable', Georgia, serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --header-h: 4.5rem;
+  --container: 70rem;
 }
