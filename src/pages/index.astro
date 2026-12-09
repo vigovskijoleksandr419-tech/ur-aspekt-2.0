@@ -1,12 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
 import { getContent } from '../lib/content';
+import preview1 from '../assets/previews/v1.jpg';
+import preview2 from '../assets/previews/v2.jpg';
+import preview3 from '../assets/previews/v3.jpg';
 
 const { site } = getContent(Astro.currentLocale);
 const variants = [
-  { href: '/v1/', title: 'Вариант 1', text: 'Классика / Престиж' },
-  { href: '/v2/', title: 'Вариант 2', text: 'Современный минимализм' },
-  { href: '/v3/', title: 'Вариант 3', text: 'Смелый / Корпоративный' },
+  { href: '/v1/', title: 'Вариант 1', text: 'Классика / Престиж', preview: preview1 },
+  { href: '/v2/', title: 'Вариант 2', text: 'Современный минимализм', preview: preview2 },
+  { href: '/v3/', title: 'Вариант 3', text: 'Смелый / Корпоративный', preview: preview3 },
 ];
 ---
 <BaseLayout {...site.seo.choice}>
@@ -16,7 +20,9 @@ const variants = [
       <ul class="grid grid--3">
         {variants.map((v) => (
           <li class="card choice">
-            <div class="choice__preview" aria-hidden="true">Превью</div>
+            <div class="choice__preview">
+              <Image src={v.preview} alt="" widths={[360, 720]} sizes="(min-width: 900px) 360px, (min-width: 600px) 50vw, 100vw" loading="eager" />
+            </div>
             <h2><a class="choice__link" href={v.href}>{v.title}</a></h2>
             <p>{v.text}</p>
           </li>
