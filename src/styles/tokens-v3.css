@@ -1,12 +1,23 @@
-/* Токены V3. На шаге 1 нейтральные (wireframe), дизайн задаётся на шаге 2. */
+/* V3 «Тёмный / смелый»: чёрный, белый, яркий зелёный. */
 [data-theme='v3'] {
-  --color-bg: #ffffff;
-  --color-surface: #f6f7f9;
-  --color-text: #17181a;
-  --color-muted: #4b5057;
-  --color-line: #d5d8dd;
-  --color-accent: #17181a;
-  --color-on-accent: #ffffff;
-  --color-footer-bg: #111214;
-  --color-footer-text: #e6e7e9;
+  --green: #82e35f;
+  --ink: #0a0d09;
+  --paper: #eef1ea;
+  --color-bg: #0c0e0c;
+  --color-surface: #171a16;
+  --color-text: #f3f5f0;
+  --color-muted: #adb4a8;
+  --color-line: #2f352d;
+  --color-accent: var(--green);
+  --color-on-accent: var(--ink);
+  --color-field-border: #747c70;
+  --color-footer-bg: #000000;
+  --color-footer-text: #d7dcd3;
+  --focus: var(--green);
+  --font-display: 'Oswald Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Golos Text Variable', system-ui, sans-serif;
+  --header-h: 4.5rem;
+  --container: 80rem;
+  --gutter: 1.25rem;
+  color-scheme: dark;
 }

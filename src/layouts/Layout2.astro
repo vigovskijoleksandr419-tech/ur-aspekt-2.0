@@ -1,12 +1,17 @@
 ---
+import '@fontsource-variable/manrope';
 import type { Page } from '../i18n/paths';
 import SiteLayout from './SiteLayout.astro';
 import '../styles/tokens-v2.css';
+import '../styles/theme-v2.css';
 
 interface Props {
   page: Page;
 }
 ---
-<SiteLayout page={Astro.props.page} theme="v2" footerTone="light">
+<SiteLayout page={Astro.props.page} theme="v2" footerTone="light" order={['services', 'team', 'about', 'process', 'reviews', 'faq', 'contacts']}>
   <slot />
 </SiteLayout>
+<script>
+  import '../scripts/reveal';
+</script>

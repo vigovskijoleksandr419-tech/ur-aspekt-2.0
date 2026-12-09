@@ -1,12 +1,15 @@
 ---
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/source-sans-3';
 import type { Page } from '../i18n/paths';
 import SiteLayout from './SiteLayout.astro';
 import '../styles/tokens-v1.css';
+import '../styles/theme-v1.css';
 
 interface Props {
   page: Page;
 }
 ---
-<SiteLayout page={Astro.props.page} theme="v1" footerTone="light">
+<SiteLayout page={Astro.props.page} theme="v1" footerTone="light" order={['about', 'services', 'team', 'process', 'reviews', 'faq', 'contacts']}>
   <slot />
 </SiteLayout>

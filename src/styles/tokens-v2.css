@@ -1,12 +1,21 @@
-/* Токены V2. На шаге 1 нейтральные (wireframe), дизайн задаётся на шаге 2. */
+/* V2 «Современный минимализм»: белый и серый действующего сайта, чёрный текст, один зелёный. */
 [data-theme='v2'] {
+  --brand: #6f9269;
+  --tint: #e8efe6;
   --color-bg: #ffffff;
   --color-surface: #f6f7f9;
-  --color-text: #17181a;
-  --color-muted: #4b5057;
-  --color-line: #d5d8dd;
-  --color-accent: #17181a;
+  --color-text: #101112;
+  --color-muted: #555a60;
+  --color-line: #e3e5e9;
+  --color-accent: #476a41;
   --color-on-accent: #ffffff;
-  --color-footer-bg: #111214;
-  --color-footer-text: #e6e7e9;
+  --color-field-border: #7c828a;
+  --color-footer-bg: #0b0b0c;
+  --color-footer-text: #d6d8db;
+  --focus: #476a41;
+  --font-display: 'Manrope Variable', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', system-ui, sans-serif;
+  --header-h: 4.5rem;
+  --container: 80rem;
+  --gutter: 1.25rem;
 }
