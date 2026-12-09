@@ -1,0 +1,63 @@
+{
+  "email": "aguraspect@gmail.com",
+  "phones": [
+    "(063) 525-07-05",
+    "(067) 397-41-35",
+    "(067) 494-09-90"
+  ],
+  "offices": [
+    {
+      "id": "zhytomyr",
+      "city": {
+        "uk": "Житомир",
+        "ru": "Житомир"
+      },
+      "cityLine": {
+        "uk": "м. Житомир",
+        "ru": "г. Житомир"
+      },
+      "street": {
+        "uk": "вул. Кафедральна, 6",
+        "ru": "ул. Кафедральная, 6"
+      },
+      "mapQuery": "Житомир, вул. Кафедральна, 6"
+    },
+    {
+      "id": "kyiv",
+      "city": {
+        "uk": "Київ",
+        "ru": "Киев"
+      },
+      "cityLine": {
+        "uk": "м. Київ",
+        "ru": "г. Киев"
+      },
+      "street": {
+        "uk": "вул. Новозабарська, 21-А",
+        "ru": "ул. Новозабарская, 21-А"
+      },
+      "mapQuery": "Київ, вул. Новозабарська, 21-А"
+    }
+  ],
+  "socials": [
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "url": ""
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": ""
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok",
+      "url": ""
+    }
+  ],
+  "messengers": {
+    "viber": "",
+    "telegram": ""
+  }
+}
