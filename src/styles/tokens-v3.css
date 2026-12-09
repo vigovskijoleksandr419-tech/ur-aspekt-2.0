@@ -1,10 +1,19 @@
-/* Токены темы V3. Пока нейтральные (wireframe), значения задаются на шаге 2. */
+/* V3 «Смелый / Корпоративный»: графит и лайм. */
 [data-theme='v3'] {
-  --color-bg: #ffffff;
-  --color-surface: #f4f5f6;
-  --color-text: #1f2937;
-  --color-muted: #4b5563;
-  --color-line: #cfd3d8;
-  --color-accent: #1f2937;
-  --color-on-accent: #ffffff;
+  --lime: #c6f53c;
+  --ink: #101214;
+  --color-bg: #15181c;
+  --color-surface: #1f2329;
+  --color-text: #f1f3f5;
+  --color-muted: #aeb6c0;
+  --color-line: #363c45;
+  --color-accent: var(--lime);
+  --color-on-accent: var(--ink);
+  --color-field-border: #77808c;
+  --focus: var(--lime);
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Golos Text Variable', system-ui, sans-serif;
+  --header-h: 4.5rem;
+  --container: 80rem;
+  color-scheme: dark;
 }
