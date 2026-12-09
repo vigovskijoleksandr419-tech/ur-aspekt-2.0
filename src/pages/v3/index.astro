@@ -11,12 +11,12 @@ import Faq from '../../components/Faq.astro';
 import Contact from '../../components/Contact.astro';
 ---
 <Layout>
-  <Hero />
-  <Services />
-  <About />
-  <Team />
-  <Process />
+  <Hero photo photoSizes="(min-width: 1000px) 50vw, 100vw" />
   <Cases />
+  <Services />
+  <Process />
+  <About />
+  <Team groupPhoto={false} />
   <Reviews />
   <Faq />
   <Contact variant="v3" />

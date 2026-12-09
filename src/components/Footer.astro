@@ -27,6 +27,10 @@ const year = new Date().getFullYear();
   </div>
   <div class="container footer__legal">
     <p>{site.footer.disclaimer}</p>
-    <p>© {year} {site.name} · <a href="/privacy/">{site.form.consentLink}</a> · <a href="/">Варианты дизайна</a></p>
+    <ul class="footer__links">
+      <li>© {year} {site.name}</li>
+      <li><a href="/privacy/">{site.form.consentLink}</a></li>
+      <li><a href="/">{site.ui.variants}</a></li>
+    </ul>
   </div>
 </footer>

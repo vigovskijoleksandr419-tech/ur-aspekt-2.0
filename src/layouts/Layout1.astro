@@ -4,13 +4,16 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Schema from '../components/Schema.astro';
 import { getContent } from '../lib/content';
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/inter';
 import '../styles/tokens-v1.css';
+import '../styles/theme-v1.css';
 
 const { site } = getContent(Astro.currentLocale);
 ---
 <BaseLayout theme="v1" title={site.seo.home.title} description={site.seo.home.description}>
   <Schema slot="head" />
-  <Header />
+  <Header order={['about', 'services', 'team', 'cases', 'faq', 'contacts']} />
   <main id="main" tabindex="-1">
     <slot />
   </main>

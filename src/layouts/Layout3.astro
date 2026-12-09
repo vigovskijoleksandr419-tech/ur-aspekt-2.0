@@ -4,13 +4,16 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Schema from '../components/Schema.astro';
 import { getContent } from '../lib/content';
+import '@fontsource-variable/sofia-sans-extra-condensed';
+import '@fontsource-variable/golos-text';
 import '../styles/tokens-v3.css';
+import '../styles/theme-v3.css';
 
 const { site } = getContent(Astro.currentLocale);
 ---
 <BaseLayout theme="v3" title={site.seo.home.title} description={site.seo.home.description}>
   <Schema slot="head" />
-  <Header />
+  <Header order={['cases', 'services', 'about', 'team', 'faq', 'contacts']} />
   <main id="main" tabindex="-1">
     <slot />
   </main>

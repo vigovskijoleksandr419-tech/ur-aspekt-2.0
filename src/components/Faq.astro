@@ -1,5 +1,6 @@
 ---
 import { getContent } from '../lib/content';
+import Plus from '@lucide/astro/icons/plus';
 import SectionHead from './SectionHead.astro';
 
 const { site, faq } = getContent(Astro.currentLocale);
@@ -9,7 +10,10 @@ const { site, faq } = getContent(Astro.currentLocale);
     <SectionHead id="faq" {...site.sections.faq} />
     {faq.map((item) => (
       <details class="faq__item" name="faq">
-        <summary>{item.q}</summary>
+        <summary>
+          <span>{item.q}</span>
+          <Plus class="icon faq__icon" aria-hidden="true" />
+        </summary>
         <p>{item.a}</p>
       </details>
     ))}

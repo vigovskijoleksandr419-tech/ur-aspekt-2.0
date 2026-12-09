@@ -4,19 +4,26 @@ import type { PhotoId } from '../lib/photos';
 import Photo from './Photo.astro';
 import SectionHead from './SectionHead.astro';
 
+interface Props {
+  /** false, если общее фото уже показано в hero. */
+  groupPhoto?: boolean;
+}
+const { groupPhoto = true } = Astro.props;
 const { site, team } = getContent(Astro.currentLocale);
 ---
 <section class="section team" id="team" aria-labelledby="team-title">
   <div class="container">
     <SectionHead id="team" {...site.sections.team} />
-    <Photo
-      class="team__group"
-      id="group"
-      alt={team.groupAlt}
-      widths={[480, 768, 1200, 1920]}
-      sizes="(min-width: 1200px) 1152px, 100vw"
-    />
-    <ul class="grid grid--3">
+    {groupPhoto && (
+      <Photo
+        class="team__group"
+        id="group"
+        alt={team.groupAlt}
+        widths={[480, 768, 1200, 1920]}
+        sizes="(min-width: 1200px) 1152px, 100vw"
+      />
+    )}
+    <ul class="grid grid--3 team__list">
       {team.members.map((member) => (
         <li class="card member">
           <Photo

@@ -1,5 +1,6 @@
 ---
 import { getContent } from '../lib/content';
+import { serviceIcons } from '../lib/icons';
 import SectionHead from './SectionHead.astro';
 
 const { site, services } = getContent(Astro.currentLocale);
@@ -7,16 +8,20 @@ const { site, services } = getContent(Astro.currentLocale);
 <section class="section services" id="services" aria-labelledby="services-title">
   <div class="container">
     <SectionHead id="services" {...site.sections.services} />
-    <ul class="grid grid--3">
-      {services.map((service) => (
-        <li class="card service" id={`service-${service.id}`}>
-          <h3>{service.title}</h3>
-          <p>{service.text}</p>
-          <ul class="service__list">
-            {service.items.map((item) => <li>{item}</li>)}
-          </ul>
-        </li>
-      ))}
+    <ul class="grid grid--3 services__list">
+      {services.map((service) => {
+        const Icon = serviceIcons[service.id] ?? serviceIcons.disputes;
+        return (
+          <li class="card service" id={`service-${service.id}`}>
+            <Icon class="icon service__icon" aria-hidden="true" />
+            <h3>{service.title}</h3>
+            <p class="service__text">{service.text}</p>
+            <ul class="service__list">
+              {service.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </section>
