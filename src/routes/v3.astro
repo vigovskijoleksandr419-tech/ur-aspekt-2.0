@@ -10,5 +10,5 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 ---
 <Layout page={page}>
-  <PageBody page={page} />
+  <PageBody page={page} order={['services', 'cases', 'process', 'about', 'team', 'reviews', 'faq', 'contacts']} heroPhoto photoSizes="(min-width: 1000px) 50vw, 100vw" />
 </Layout>

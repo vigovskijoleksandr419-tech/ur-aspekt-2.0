@@ -10,5 +10,5 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 ---
 <Layout page={page}>
-  <PageBody page={page} />
+  <PageBody page={page} order={['about', 'services', 'team', 'process', 'cases', 'reviews', 'faq', 'contacts']} />
 </Layout>
