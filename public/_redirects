@@ -1,0 +1,35 @@
+# Редиректы Netlify. Формат: старый_адрес  новый_адрес  код
+# Адреса 20 услуг на /uk/ и /ru/ в окончательной версии совпадают со старыми, редиректы им не нужны.
+# Правило для "/" не мешает демо-режиму: пока есть страница выбора, Netlify отдаёт её.
+
+/                    /uk/    301
+/uk/team/            /uk/#team      301
+/ru/team/            /ru/#team      301
+/uk/service/         /uk/#services  301
+/ru/service/         /ru/#services  301
+
+# [ПРОВЕРИТЬ] Страницы старого сайта, которых нет в новом. Временно ведут на ближайшую по теме.
+/uk/service/simejnyj-advokat/advokat-po-majnu/       /uk/service/simejnyj-advokat/  301
+/uk/service/simejnyj-advokat/advokat-po-rozluchennyam/  /uk/service/simejnyj-advokat/  301
+/uk/service/simejnyj-advokat/advokat-po-alimentah/      /uk/service/simejnyj-advokat/  301
+/ru/service/semejnoe-pravo/advokat-po-imushhestvu/  /ru/service/semejnoe-pravo/  301
+/ru/service/semejnoe-pravo/advokat-po-razvodam/     /ru/service/semejnoe-pravo/  301
+/ru/service/semejnoe-pravo/advokat-po-alimentam/    /ru/service/semejnoe-pravo/  301
+/uk/service/dopomoha-vijskovym/advokat-po-szch/        /uk/service/dopomoha-vijskovym/  301
+/uk/service/dopomoha-vijskovym/advokat-u-tczk/         /uk/service/dopomoha-vijskovym/  301
+/uk/service/dopomoha-vijskovym/oskarzhennya-vlk/       /uk/service/dopomoha-vijskovym/  301
+/uk/service/dopomoha-vijskovym/advokat-po-mobilizacziyi/  /uk/service/dopomoha-vijskovym/  301
+/uk/service/dopomoha-vijskovym/vyplaty-ogd/            /uk/service/dopomoha-vijskovym/  301
+/ru/service/pomosh-voennym/advokat-po-szch/        /ru/service/pomosh-voennym/  301
+/ru/service/pomosh-voennym/advokat-v-tczk/         /ru/service/pomosh-voennym/  301
+/ru/service/pomosh-voennym/obzhalovanie-vlk/       /ru/service/pomosh-voennym/  301
+/ru/service/pomosh-voennym/advokat-po-mobilizaczii/  /ru/service/pomosh-voennym/  301
+/uk/service/avtoadvokat/             /uk/service/advokat-po-dtp/                          301
+/ru/service/avtoadvokat/             /ru/service/dtp-i-administrativnye-pravonarushen/    301
+/uk/poslugy-advokata-v-berdychevi/   /uk/  301
+/uk/poslugy-advokata-u-korosteni/    /uk/  301
+/uk/poslugy-advokata-u-zvyageli/     /uk/  301
+/uk/poslugy-advokata-u-korostyshevi/ /uk/  301
+/uk/poslugy-advokata-v-lyubari/      /uk/  301
+/uk/blog/*                           /uk/  301
+/uk/rub/statti/                      /uk/  301

@@ -1,165 +1,96 @@
-# ЮрАспект: сайт юридической фирмы
+# ЮрАспект: новый сайт yuraspekt.zt.ua
 
-Статический сайт на Astro: три варианта дизайна на общем контенте.
-
-| Адрес | Что там |
-|---|---|
-| `/` | выбор варианта |
-| `/v1/`, `/v2/`, `/v3/` | три дизайна |
-| `/privacy/`, `/thanks/`, `404` | служебные страницы |
+Адвокатське об'єднання «Юридичний аспект». Статический сайт на Astro: три дизайна на общем контенте, украинский и русский языки.
 
 ## Запуск локально
 
-Нужен Node.js 22 (версия указана в `.nvmrc`).
+Нужен Node.js 22 (`.nvmrc`). Если `node` не находится, а лежит в `~/.local/node-22`: `export PATH="$HOME/.local/node-22/bin:$PATH"`.
 
 ```bash
 npm install
 npm run dev       # http://localhost:4321
 npm run build     # сборка в dist/
-npm run preview   # посмотреть сборку
+npm run preview
 ```
 
-Если пишет `command not found: node`, а Node лежит в `~/.local/node-22`:
+## Два режима
 
-```bash
-export PATH="$HOME/.local/node-22/bin:$PATH"
-```
+| | Демо (по умолчанию) | Окончательный |
+|---|---|---|
+| Включается | ничего не задано | `FINAL_VARIANT=v1` (или `v2`, `v3`) |
+| Главная | `/v1/`, `/v1/ru/` | `/uk/`, `/ru/` |
+| Услуга | `/v1/service/<слаг>/` | `/uk/service/<слаг>/` |
+| Политика, спасибо | `/privacy/`, `/ru/privacy/` | `/uk/privacy/`, `/ru/privacy/` |
+| `/` | выбор дизайна | редирект на `/uk/` |
+
+Окончательный режим повторяет адреса действующего сайта, см. [docs/url-map.md](docs/url-map.md). Проверить локально: `FINAL_VARIANT=v1 npm run build`.
+
+canonical и hreflang в обоих режимах указывают на окончательные адреса на `yuraspekt.zt.ua`, чтобы три демо-копии не считались дублями. Домен задан в `src/i18n/config.mjs`.
 
 ## Где что менять
 
-| Что | Файл |
+| Что | Файл в `src/content/` |
 |---|---|
-| Название, город, меню, hero, этапы, кейсы, тексты формы, SEO | `src/content/site.json` |
-| Практики | `src/content/services.json` |
-| Юристы | `src/content/team.json` |
-| Вопросы и ответы | `src/content/faq.json` |
-| Отзывы | `src/content/reviews.json` |
-| Телефон, email, адрес, реквизиты, соцсети | `src/content/contacts.json` |
-| Фото | `src/assets/team/` (имена файлов не менять) |
-| Картинка для соцсетей, 1200×630 | `public/images/og/og-default.jpg` |
+| Меню, hero, секции, кейсы, тексты формы, SEO | `site.json` |
+| 20 услуг: названия, слаги, иконки, категории, тексты | `services.json` |
+| Юристы | `team.json` |
+| Общий FAQ, отзывы | `faq.json`, `reviews.json` |
+| Email (один раз, здесь), телефоны, адреса, соцсети, Viber, Telegram | `contacts.json` |
 
-Значения в квадратных скобках считаются незаполненными: телефон и email не становятся ссылками `tel:` и `mailto:`, а телефон, email и адрес не попадают в разметку schema.org.
+Каждый текст задан парой `{ "uk": "…", "ru": "…" }`. Фото лежат в `src/assets/team/` (оттуда Astro делает webp и avif), логотипы в `public/images/logo/`.
 
-Название и город меняются один раз (`name` и `city` в `site.json`): в остальных строках стоят `{name}` и `{city}`.
+Тёмный логотип получен перекрашиванием белого PNG. Перед запуском нужен оригинал в векторе.
 
-Часть полей есть в двух вариантах, меняйте оба:
+## Структура
 
-| Поле | Кто использует |
-|---|---|
-| `title` | V1 и V2 |
-| `titleShort` | V3 |
-| `subtitle`, `lead` | V2 и V3 |
-| `subtitleFormal`, `leadFormal` | V1 |
-
-### Добавить язык
-
-1. Скопировать JSON в `src/content/uk/` и перевести.
-2. Добавить словарь `uk` в `src/lib/content.ts`.
-3. Добавить `'uk'` в `i18n.locales` в `astro.config.mjs`.
-4. Создать страницы в `src/pages/uk/`.
-
-При этом нужно ещё сделать зависящими от языка ссылки на `/privacy/` и `/thanks/` и значение `og:locale`.
-
-## Дизайны
-
-| Вариант | Идея | Шрифты | Файлы |
-|---|---|---|---|
-| V1 «Классика / Престиж» | синий, латунь, тёплый белый; симметрия и тонкие линии | Cormorant Garamond, Inter | `theme-v1.css`, `tokens-v1.css` |
-| V2 «Современный минимализм» | белый и изумрудный; крупный гротеск, появление блоков при прокрутке | Manrope | `theme-v2.css`, `tokens-v2.css` |
-| V3 «Смелый / Корпоративный» | графит и лайм; асимметрия, номера секций | Sofia Sans Extra Condensed, Golos Text | `theme-v3.css`, `tokens-v3.css` |
-
-Стили лежат в `src/styles/`, порядок секций задаётся в `src/pages/v*/index.astro`, порядок пунктов меню в `src/layouts/Layout*.astro`. Шрифты установлены из fontsource и отдаются с вашего домена, иконки из Lucide.
-
-Скриншоты: `docs/screenshots/` (`*-desktop`, `*-mobile` целиком, `*-first` только первый экран). Сами они не обновляются.
+```
+src/
+  routes/      маршруты (подключаются в astro.config.mjs в зависимости от режима)
+  pages/       404, robots.txt
+  layouts/     BaseLayout, SiteLayout, Layout1…3
+  components/  секции и блоки без стилей дизайна
+  i18n/        настройки адресов, локализация, иконки, фото
+  content/     тексты и данные
+  styles/      base.css, tokens-v1…v3.css
+  scripts/     меню, фильтр услуг, карты, плавающие кнопки
+public/_redirects   редиректы старых адресов
+```
 
 ## Как залить на GitHub и подключить Netlify
 
-### 1. Репозиторий на GitHub
+### 1. GitHub
 
-Git-репозиторий в проекте уже создан. Если начинаете из копии без папки `.git`:
-
-```bash
-git init -b main
-git add .
-git commit -m "chore: initial commit"
-```
-
-Создайте на [github.com/new](https://github.com/new) пустой репозиторий (без README и .gitignore), затем:
+Репозиторий уже создан локально. Создайте пустой на [github.com/new](https://github.com/new) (без README и .gitignore), затем:
 
 ```bash
 git remote add origin https://github.com/<ваш-логин>/<репозиторий>.git
 git push -u origin main
 ```
 
-Или одной командой через GitHub CLI:
-
-```bash
-gh auth login
-gh repo create <репозиторий> --private --source=. --remote=origin --push
-```
+Для копии без папки `.git` сначала: `git init -b main && git add . && git commit -m "chore: initial commit"`.
 
 ### 2. Netlify
 
-1. [app.netlify.com](https://app.netlify.com) → **Add new project** (в старом интерфейсе **Add new site**) → **Import an existing project**.
-2. Выберите **GitHub**, разрешите доступ и укажите репозиторий.
-3. Настройки подтянутся из `netlify.toml`, проверьте:
-   - Branch to deploy: `main`
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-4. Нажмите **Deploy**. Дальше каждый `git push` в `main` публикует сайт сам.
+1. [app.netlify.com](https://app.netlify.com) → **Add new project** (в старом интерфейсе **Add new site**) → **Import an existing project** → **GitHub** → ваш репозиторий.
+2. Настройки берутся из `netlify.toml`: ветка `main`, команда `npm run build`, папка `dist`.
+3. **Deploy**. Дальше каждый `git push` в `main` публикует сайт.
 
-### 3. Домен
+### 3. Форма и уведомления
 
-1. В проекте Netlify: **Domain management** → **Add a domain**.
-2. Пропишите у регистратора DNS-записи, которые покажет Netlify (или переведите домен на Netlify DNS).
-3. Сертификат HTTPS выпустится автоматически.
-4. Запустите **Deploys → Trigger deploy**: canonical, sitemap и Open Graph возьмут новый домен.
+1. **Forms** → **Enable form detection**, затем новый деплой: появится форма `consultation`.
+2. **Project configuration → Notifications → Form submission notifications** → **Add notification** → **Email notification**, укажите почту.
+3. Отправьте тестовую заявку с опубликованного сайта (локально формы не работают).
 
-### 4. Форма и уведомления
+### 4. Домен yuraspekt.zt.ua
 
-1. В проекте откройте **Forms** → **Enable form detection**.
-2. Сделайте новый деплой: форма `consultation` появится в списке.
-3. **Project configuration → Notifications → Form submission notifications** → **Add notification** → **Email notification**, укажите почту.
-4. Отправьте тестовую заявку с опубликованного сайта. Локально Netlify Forms не работают.
+Подключайте домен только после выбора дизайна.
 
-Поле `variant` в заявке показывает, с какого варианта дизайна она пришла.
+1. **Project configuration → Environment variables** → `FINAL_VARIANT` = `v1`, `v2` или `v3`. Сделайте деплой и проверьте `/uk/` и `/ru/`.
+2. Сделайте резервную копию старого сайта.
+3. **Domain management** → **Add a domain** → `yuraspekt.zt.ua`.
+4. У регистратора или в DNS-панели пропишите записи, которые покажет Netlify. Не трогайте MX-записи, если на домене есть почта.
+5. HTTPS выпустится автоматически. Проверьте несколько старых адресов из `docs/url-map.md` и отправьте новый sitemap в Google Search Console.
 
-## Когда выберете один дизайн
+---
 
-Проще всего перенаправить главную на выбранный вариант: добавьте в `netlify.toml` (вместо `/v1/` нужный адрес):
-
-```toml
-[[redirects]]
-  from = "/"
-  to = "/v1/"
-  status = 301
-  force = true
-```
-
-Затем удалите папки двух других вариантов в `src/pages/`, их `Layout*.astro` и стили, а в `src/components/Footer.astro` уберите ссылку на варианты дизайна. На странице «Спасибо», 404 и в политике кнопка «На главную» ведёт на `/` и после перенаправления откроет выбранный дизайн.
-
-## Что заменить перед запуском
-
-**Обязательно**
-
-- [ ] Имена, должности, специализации, образование и опыт (`team.json`). Должности и описания там предложены для примера.
-- [ ] Проверить статус для уголовной защиты: во многих странах защищать по уголовным делам может только адвокат. Если статуса нет, измените или уберите эту практику.
-- [ ] Согласие людей на фото на публикацию их изображений.
-- [ ] Телефон, email, адрес, часы работы (`contacts.json`).
-- [ ] Реквизиты и ссылки на соцсети (`contacts.json`). Соцсеть без ссылки выводится простым текстом, лишние удалите.
-- [ ] Город (`site.json` → `city`) и проверка названия.
-- [ ] Цифры `[N]` на первом экране (`hero.stats`). «6 направлений» и «3 юриста» тоже перепроверьте.
-- [ ] Кейсы (`site.json` → `cases`): замените реальными обезличенными или оставьте с пометкой «Примерный кейс» и впишите вместо `[N]` настоящие цифры. Если цифр нет, уберите `<Cases />` из страницы.
-- [ ] Отзывы (`reviews.json`): только настоящие и с согласия авторов, пометку `tag` тогда удалите. Пока их нет, уберите `<Reviews />` из страницы.
-- [ ] Стоимость первой консультации (`faq.json`, первый вопрос) и срок ответа на заявку (`site.json` → `thanks`).
-- [ ] Политика конфиденциальности (`site.json` → `privacy`): все `[ЗАПОЛНИТЬ]`, дата, применимый закон. Это шаблон, его должен проверить юрист фирмы.
-
-**Техническое**
-
-- [ ] Домен (см. выше) и новый деплой после подключения.
-- [ ] Включить Netlify Forms, настроить письма и отправить тестовую заявку.
-- [ ] Выбрать один дизайн.
-- [ ] Аналитика, если нужна: сейчас CSP в `netlify.toml` не пускает внешние скрипты. Добавьте домены сервиса в `script-src`, `connect-src` и `img-src`, обновите политику конфиденциальности и добавьте уведомление о cookie, если закон его требует.
-- [ ] Карта вместо заглушки (`src/components/Contact.astro`): для встраивания добавьте в CSP `frame-src` с доменом карт.
-- [ ] Картинка для соцсетей `public/images/og/og-default.jpg`, если нужна другая.
-- [ ] Проверить сайт в Safari и на телефоне.
+Предыдущий универсальный черновик (без привязки к реальной фирме) сохранён тегом `draft-generic`.
