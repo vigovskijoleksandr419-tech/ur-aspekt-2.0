@@ -3,7 +3,10 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  # Та же версия, что в .nvmrc. Astro требует не ниже 22.23.4.
+  NODE_VERSION = "22.24.0"
+  # Демо-режим: удалить перед запуском на проде вместе с записями demo: true
+  ALLOW_DEMO = "true"
 
 [[headers]]
   for = "/*"

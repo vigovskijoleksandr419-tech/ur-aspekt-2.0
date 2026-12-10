@@ -4,7 +4,7 @@
 
 ## Запуск локально
 
-Нужен Node.js 22 (`.nvmrc`). Если `node` не находится, а лежит в `~/.local/node-22`: `export PATH="$HOME/.local/node-22/bin:$PATH"`.
+Нужен Node.js 22.23.4 или новее (в `.nvmrc` и `netlify.toml` закреплена 22.24.0). Если `node` не находится, а лежит в `~/.local/node-22`: `export PATH="$HOME/.local/node-22/bin:$PATH"`.
 
 ```bash
 npm install
@@ -150,14 +150,14 @@ public/_redirects   редиректы старых адресов
 ALLOW_DEMO=true npm run build     # или ALLOW_DEMO=true npm run dev
 ```
 
-В Netlify: **Site configuration → Environment variables** → `ALLOW_DEMO` = `true`, затем новый деплой. Домен `yuraspekt.zt.ua` к демо-сайту не подключайте.
+Для Netlify переменная сейчас задана в `netlify.toml` (`[build.environment]`), поэтому **любой** сайт, собранный из этого репозитория, выходит как демо. Домен `yuraspekt.zt.ua` не подключайте, пока не выполнены шаги ниже.
 
 ## Перед запуском на проде
 
 1. Удалите из `cases.json` и `reviews.json` все записи с `"demo": true` (иллюстрации `kind: "illustration"` остаются).
-2. Удалите переменную `ALLOW_DEMO` в Netlify.
+2. Удалите строку `ALLOW_DEMO` и комментарий над ней в `netlify.toml` (и переменную в панели Netlify, если задавали её там).
 
-Пока в файлах есть демо-записи, а `ALLOW_DEMO` не равна `true`, `npm run build` останавливается (`scripts/check-demo.mjs`): «Демо-контент нельзя публиковать на проде: уберите записи demo: true». Netlify в этом случае оставляет опубликованной прежнюю версию.
+Пока строка `ALLOW_DEMO` стоит в `netlify.toml`, защита на Netlify не сработает: порядок шагов выше обязателен. Без этой переменной, если в файлах остались демо-записи, `npm run build` останавливается (`scripts/check-demo.mjs`): «Демо-контент нельзя публиковать на проде: уберите записи demo: true». Netlify в этом случае оставляет опубликованной прежнюю версию.
 
 ## Что заменить перед запуском
 
