@@ -14,12 +14,13 @@ const { locale } = page;
 const { site } = getContent(locale);
 const { ui } = site;
 const real = shownCases(locale);
-const examples = illustrativeCases(locale);
+const demo = real.some((item) => item.demo);
+// В демо иллюстрации не выводим, чтобы они не дублировали демо-дела.
+const examples = demo ? [] : illustrativeCases(locale);
 // Пока настоящих дел нет, основную сетку занимают иллюстрации; потом они сворачиваются вниз.
 const onlyExamples = !real.length && examples.length > 0;
 const cases = onlyExamples ? examples : real;
 const folded = real.length ? examples : [];
-const demo = real.some((item) => item.demo);
 const { title } = site.sections.cases;
 // Над вымышленными делами подпись «из практики» не выводим: вместо неё предупреждение о демо.
 const lead = demo ? undefined : onlyExamples ? ui.illustrationLead : site.sections.cases.lead;
