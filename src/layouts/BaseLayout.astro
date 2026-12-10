@@ -1,4 +1,5 @@
 ---
+import { GOOGLE_SITE_VERIFICATION } from '../i18n/config.mjs';
 import Seo from '../components/Seo.astro';
 import { getContent, type Locale } from '../i18n/content';
 import type { Page } from '../i18n/paths';
@@ -20,6 +21,7 @@ const { site } = getContent(locale);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Seo {...seo} />

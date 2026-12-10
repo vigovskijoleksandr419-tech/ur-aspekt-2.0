@@ -161,6 +161,9 @@ main:focus { outline: none; }
 .service-page__head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
 .service-page__head > div { flex: 1 1 16rem; min-width: 0; }
 .service-page__head h1 { margin-bottom: 0.25rem; }
+.service-page__city { display: block; margin-top: 0.35rem; font-size: 0.5em; line-height: 1.3; letter-spacing: normal; }
+.service-page__lead { font-size: 1.15em; font-weight: 600; }
+.form__note { margin: 0; font-size: 0.9rem; }
 .service-page__subtitle { margin: 0; color: var(--color-muted); font-size: 1.1rem; }
 .service-page__side .quick { padding: 1.25rem; border: 1px solid var(--color-line); background: var(--color-surface); }
 .service-page__form { margin-top: 3rem; }

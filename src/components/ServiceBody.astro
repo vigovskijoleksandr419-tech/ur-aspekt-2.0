@@ -1,5 +1,5 @@
 ---
-import { getContent } from '../i18n/content';
+import { cardSubtitle, getContent } from '../i18n/content';
 import { icons } from '../i18n/icons';
 import { pagePath, type Page } from '../i18n/paths';
 import Accordion from './Accordion.astro';
@@ -22,11 +22,12 @@ const home = pagePath({ ...page, type: 'home' });
       <header class="service-page__head">
         <span class="service__icon"><Icon class="icon" aria-hidden="true" /></span>
         <div>
-          <h1>{service.title}</h1>
-          <p class="service-page__subtitle">{service.subtitle}</p>
+          <h1>{service.title} <span class="service-page__city">{site.ui.inCities}</span></h1>
+          <p class="service-page__subtitle">{cardSubtitle(service, page.variant)}</p>
         </div>
       </header>
       <div class="prose">
+        <p class="service-page__lead">{service.short}</p>
         {service.full.map((text) => <p>{text}</p>)}
         <h2>{site.ui.help}</h2>
         <ul>
