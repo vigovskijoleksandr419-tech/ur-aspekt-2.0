@@ -1,4 +1,5 @@
 ---
+import Clock from '@lucide/astro/icons/clock';
 import MapPin from '@lucide/astro/icons/map-pin';
 import { getContent, type Locale } from '../i18n/content';
 
@@ -9,7 +10,7 @@ interface Props {
 const { locale, office } = Astro.props;
 const { site } = getContent(locale);
 const query = encodeURIComponent(office.mapQuery);
-const embed = `https://www.google.com/maps?q=${query}&hl=${locale}&z=16&output=embed`;
+const embed = `https://www.google.com/maps?q=${query}&hl=${locale}&z=17&output=embed`;
 const open = `https://www.google.com/maps/search/?api=1&query=${query}`;
 const address = `${office.cityLine}, ${office.street}`;
 ---
@@ -18,7 +19,11 @@ const address = `${office.cityLine}, ${office.street}`;
     <MapPin class="icon" aria-hidden="true" />
     <span>{address}</span>
   </address>
-  <div class="map" data-map data-src={embed} data-title={`${site.ui.mapTitle}: ${address}`}>
+  <p class="office__hours">
+    <Clock class="icon" aria-hidden="true" />
+    <span><span class="visually-hidden">{site.ui.hours}: </span>{office.hours}</span>
+  </p>
+  <div class="map" data-map data-src={embed} data-title={`${site.ui.mapTitle} «${site.brand}», ${address}`}>
     <button class="btn map__load" type="button">
       {site.ui.loadMap}<span class="visually-hidden">: {address}</span>
     </button>

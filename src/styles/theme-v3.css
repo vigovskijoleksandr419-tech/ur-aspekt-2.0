@@ -102,10 +102,9 @@
   .member__photo img { margin: 0; transition: translate 0.25s ease; }
   .member:hover .member__photo img { translate: -0.5rem 0; }
   .member:nth-child(2):hover .member__photo img { translate: 0.5rem 0; }
-  .member h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .member h3 { font-size: 1.6rem; margin-bottom: 1rem; }
   .member__role { color: var(--green); font-weight: 600; }
   @media (min-width: 600px) and (max-width: 899px) { .team__list { grid-template-columns: minmax(0, 26rem); } }
-  @media (min-width: 900px) { .member:nth-child(2) { translate: 0 3rem; } .team { padding-bottom: 10rem; } }
 
   .reviews { background: var(--color-surface); }
   .reviews .grid { gap: 2rem; }

@@ -70,9 +70,8 @@
   .member { border: 0; background: transparent; padding: 0; }
   .member__photo { display: block; margin-bottom: 1.5rem; overflow: hidden; border-radius: 1.5rem; background: #fff; }
   .member__photo img { aspect-ratio: 3 / 4; margin: 0; }
-  .member h3 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  .member h3 { font-size: 1.45rem; margin-bottom: 1rem; }
   .member__role { color: var(--color-accent); font-weight: 700; }
-  @media (min-width: 900px) { .team__list { padding-bottom: 4rem !important; } .member:nth-child(2) { translate: 0 4rem; } }
   @media (min-width: 600px) and (max-width: 899px) { .team__list { grid-template-columns: minmax(0, 26rem); } }
 
   @media (min-width: 1000px) {

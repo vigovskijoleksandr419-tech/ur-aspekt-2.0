@@ -22,9 +22,13 @@ const { site, team } = getContent(page.locale);
       {team.members.map((member) => (
         <li class="card member">
           <Photo class="member__photo" id={member.photo as PhotoId} alt={member.name} widths={[360, 540, 720, 960]} sizes="(min-width: 900px) 368px, (min-width: 600px) 50vw, 100vw" />
-          <h3>{member.name}</h3>
           <p class="member__role">{member.role}</p>
-          <p>{member.bio}</p>
+          <h3>{member.name}</h3>
+          <div class="member__details">
+            <p><strong>{site.ui.experience}:</strong> {member.experience}</p>
+            <p><strong>{site.ui.education}:</strong> {member.education}</p>
+            <p><strong>{site.ui.specialization}:</strong> {member.specialization}</p>
+          </div>
         </li>
       ))}
     </ul>

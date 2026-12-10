@@ -122,7 +122,12 @@ main:focus { outline: none; }
 .team__group { display: block; margin-bottom: 1rem; }
 .team__group img { width: 100%; }
 .member__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; margin-bottom: 1rem; }
-.member__role { font-weight: 600; }
+.member__role { margin-bottom: 0.35rem; font-weight: 600; line-height: 1.4; }
+.member__details p { margin-bottom: 0.75rem; }
+/* в три колонки роли, имена и тексты соседних карточек начинаются на одной высоте */
+@media (min-width: 900px) {
+  .team__list > .member { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+}
 .step__num { display: block; font-size: 1.75rem; font-weight: 700; }
 .case__tag, .review__tag { font-size: 0.85rem; color: var(--color-muted); }
 .review figure { margin: 0; }
@@ -148,7 +153,8 @@ main:focus { outline: none; }
 .contacts__list a { display: inline-block; padding-block: 0.5rem; }
 .socials { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .socials a { display: inline-block; padding-block: 0.5rem; }
-.office__address { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+.office__address { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.35rem; }
+.office__hours { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; }
 .map { display: grid; place-content: center; justify-items: center; gap: 0.75rem; min-height: 18rem; padding: 1rem; margin-bottom: 0.5rem; border: 1px solid var(--color-field-border); background: var(--color-surface); text-align: center; }
 .map__note { margin: 0; font-size: 0.85rem; color: var(--color-muted); }
 .map:has(iframe) { display: block; padding: 0; }
