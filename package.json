@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/check-demo.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },

@@ -19,19 +19,22 @@ const examples = illustrativeCases(locale);
 const onlyExamples = !real.length && examples.length > 0;
 const cases = onlyExamples ? examples : real;
 const folded = real.length ? examples : [];
+const demo = real.some((item) => item.demo);
 const { title } = site.sections.cases;
-const lead = onlyExamples ? ui.illustrationLead : site.sections.cases.lead;
+// Над вымышленными делами подпись «из практики» не выводим: вместо неё предупреждение о демо.
+const lead = demo ? undefined : onlyExamples ? ui.illustrationLead : site.sections.cases.lead;
 const limit = full ? 0 : 6;
 const heading = full ? 'h2' : 'h3';
 const home = pagePath({ ...page, type: 'home' });
 ---
 <section class="section cases" id="cases" aria-labelledby="cases-title">
   <div class="container">
+    {demo && <p class="demo-notice">{ui.demoNotice}</p>}
     {full ? (
       <div class="section__head">
         <p class="crumbs"><a href={home}>{ui.home}</a></p>
         <h1 id="cases-title">{title}</h1>
-        <p class="section__lead">{lead}</p>
+        {lead && <p class="section__lead">{lead}</p>}
       </div>
     ) : (
       <SectionHead id="cases" title={title} lead={lead} />

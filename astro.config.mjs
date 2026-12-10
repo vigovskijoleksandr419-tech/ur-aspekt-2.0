@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { DEFAULT_LOCALE, LOCALES, SITE_URL } from './src/i18n/config.mjs';
 import cases from './src/content/cases.json' with { type: 'json' };
 
-const hasCases = cases.some((item) => item.kind === 'case' && item.verified === true);
+const hasCases = cases.some((item) => item.kind === 'case' && item.verified === true && !item.demo);
 
 export default defineConfig({
   site: SITE_URL,

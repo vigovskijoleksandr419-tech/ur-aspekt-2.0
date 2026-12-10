@@ -1,5 +1,5 @@
 ---
-import { publishedReviews } from '../i18n/content';
+import { publishedReviews, shownReviews } from '../i18n/content';
 import type { Page } from '../i18n/paths';
 import About from './About.astro';
 import Cases from './Cases.astro';
@@ -19,13 +19,14 @@ interface Props {
 }
 const { page } = Astro.props;
 // Порядок секций главной после первого экрана, как в меню.
-// «Принципи роботи» стоят, пока нет ни одного настоящего отзыва.
+// «Принципи роботи» стоят, пока нет ни одного настоящего отзыва (в демо их место занимают демо-отзывы).
+const principles = !publishedReviews(page.locale).length && !shownReviews(page.locale).some((r) => r.demo);
 const sections = [
   Services,
   About,
   Team,
   Process,
-  ...(publishedReviews(page.locale).length ? [] : [Principles]),
+  ...(principles ? [Principles] : []),
   Cases,
   Reviews,
   Faq,

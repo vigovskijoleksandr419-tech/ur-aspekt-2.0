@@ -51,6 +51,8 @@ export interface CaseEntry {
   verified?: boolean;
   /** Только для иллюстраций: «Що важливо знати». */
   note?: Text;
+  /** Вымышленная запись для показа макета. */
+  demo?: boolean;
 }
 export interface ReviewEntry {
   id: string;
@@ -63,6 +65,8 @@ export interface ReviewEntry {
   rating?: number;
   consent: boolean;
   verified: boolean;
+  /** Вымышленная запись для показа макета. */
+  demo?: boolean;
 }
 
 // Примеры нужны только для проверки вёрстки: боевую сборку Netlify с ними не пропускаем.
@@ -98,26 +102,39 @@ const withService = <T extends { id: string; service: string }>(entries: T[], lo
 const casesOfKind = (kind: CaseEntry['kind'], locale: Locale) =>
   withService(getContent(locale).cases.filter((c) => c.kind === kind), locale);
 
-/** Только настоящие проверенные дела, новые сверху. */
-export const publishedCases = (locale: Locale) =>
+// Демо-записи выводятся только при ALLOW_DEMO=true и никогда не считаются настоящими.
+const allowDemo = globalThis.process?.env.ALLOW_DEMO === 'true';
+const visible = (entry: { demo?: boolean }) => allowDemo || !entry.demo;
+const real = (entry: { demo?: boolean }) => !entry.demo;
+/** Сайт собран как демо: такие страницы закрываются от поиска. */
+export const isDemoBuild = allowDemo && [...cases, ...reviews].some((entry) => !real(entry as { demo?: boolean }));
+
+const verifiedCases = (locale: Locale) =>
   casesOfKind('case', locale)
-    .filter((c) => c.verified === true)
+    .filter((c) => c.verified === true && visible(c))
     .sort((a, b) => b.year! - a.year!);
+
+/** Только настоящие проверенные дела, новые сверху. */
+export const publishedCases = (locale: Locale) => verifiedCases(locale).filter(real);
 
 /** Учебные примеры типичных ситуаций, в порядке файла. */
 export const illustrativeCases = (locale: Locale) => casesOfKind('illustration', locale);
 
 export type PublishedCase = ReturnType<typeof publishedCases>[number];
 
-/** Только проверенные отзывы с согласия клиента, новые сверху. */
-export const publishedReviews = (locale: Locale) =>
-  withService(getContent(locale).reviews.filter((r) => r.verified === true && r.consent === true), locale).sort((a, b) => b.date.localeCompare(a.date));
+const verifiedReviews = (locale: Locale) =>
+  withService(getContent(locale).reviews.filter((r) => r.verified === true && r.consent === true && visible(r)), locale).sort((a, b) =>
+    b.date.localeCompare(a.date),
+  );
 
-/** Что выводить в блоке: настоящие записи или, при showSamples, примеры с плашкой. */
+/** Только настоящие проверенные отзывы с согласия клиента, новые сверху. */
+export const publishedReviews = (locale: Locale) => verifiedReviews(locale).filter(real);
+
+/** Что выводить в блоке: настоящие записи (и демо при ALLOW_DEMO) или, при showSamples, примеры. */
 export const shownCases = (locale: Locale) =>
-  site.showSamples ? withService(getContent(locale).samples.cases, locale) : publishedCases(locale);
+  site.showSamples ? withService(getContent(locale).samples.cases, locale) : verifiedCases(locale);
 export const shownReviews = (locale: Locale) =>
-  site.showSamples ? withService(getContent(locale).samples.reviews, locale) : publishedReviews(locale);
+  site.showSamples ? withService(getContent(locale).samples.reviews, locale) : verifiedReviews(locale);
 
 export type Service = ReturnType<typeof getContent>['services'][number];
 

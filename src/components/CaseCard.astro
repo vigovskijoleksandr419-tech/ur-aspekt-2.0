@@ -16,6 +16,7 @@ const { ui } = site;
 const illustration = item.kind === 'illustration';
 ---
 <li class="card case" data-item={listed ? '' : undefined} data-category={item.service.category} hidden={hidden}>
+  {item.demo && <p class="demo-badge">{ui.demoBadge}</p>}
   {illustration && <p class="case__kind">{ui.illustration}</p>}
   {!illustration && site.showSamples && <p class="sample-badge">{ui.sampleCase}</p>}
   <p class="case__tag">{item.service.title}</p>

@@ -1,5 +1,6 @@
 ---
 import { LOCALES, SITE_URL } from '../i18n/config.mjs';
+import { isDemoBuild } from '../i18n/content';
 import { pagePath, type Page } from '../i18n/paths';
 
 interface Props {
@@ -16,7 +17,8 @@ const ogImage = abs('/images/og/og-default.jpg');
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
-{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+{(noindex || isDemoBuild) && <meta name="robots" content="noindex" />}
+{!noindex && <link rel="canonical" href={canonical} />}
 {page && !noindex && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(pagePath({ ...page, locale: l as Page['locale'] }))} />)}
 {page && !noindex && <link rel="alternate" hreflang="x-default" href={abs(pagePath({ ...page, locale: 'uk' }))} />}
 <meta property="og:type" content="website" />
