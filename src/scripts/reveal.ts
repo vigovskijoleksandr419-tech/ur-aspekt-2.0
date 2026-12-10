@@ -1,4 +1,4 @@
-// Мягкое появление блоков (только V2). Без JS и при reduced motion всё видно сразу.
+// Мягкое появление блоков при прокрутке. Без JS и при reduced motion всё видно сразу.
 const targets = document.querySelectorAll('.section__head, .member, .case, .step, .principle, .office');
 
 if (targets.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {

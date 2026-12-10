@@ -55,10 +55,6 @@ export const publishedReviews = (locale: Locale) => getContent(locale).reviews.f
 
 export type Service = ReturnType<typeof getContent>['services'][number];
 
-/** V3 показывает на карточках короткие названия, V1 — формальные подзаголовки. */
-export const cardTitle = (s: Service, variant: string) => (variant === 'v3' ? s.titleShort : s.title);
-export const cardSubtitle = (s: Service, variant: string) => (variant === 'v1' ? s.subtitleFormal : s.subtitle);
-
 /** Значение вида "[ЗАПОЛНИТЬ]" или пустая строка ещё не заменены реальными данными. */
 export const isFilled = (value: string) => value !== '' && !value.startsWith('[');
 

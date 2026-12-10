@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import { SITE_URL } from '../i18n/config.mjs';
 import { getContent, telNumber } from '../i18n/content';
 import { photos, type PhotoId } from '../i18n/photos';
-import { finalPath, type Page } from '../i18n/paths';
+import { pagePath, type Page } from '../i18n/paths';
 
 interface Props {
   page: Page;
@@ -50,7 +50,7 @@ const graph = [
     '@id': orgId,
     name: site.name,
     alternateName: site.brand,
-    url: abs(finalPath({ type: 'home', locale, variant: '' })),
+    url: abs(pagePath({ type: 'home', locale })),
     image: abs('/images/og/og-default.jpg'),
     logo: abs('/images/logo/yuraspekt-dark.png'),
     telephone: contacts.phones.map(telNumber),

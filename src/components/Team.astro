@@ -7,17 +7,13 @@ import SectionHead from './SectionHead.astro';
 
 interface Props {
   page: Page;
-  groupPhoto?: boolean;
 }
-const { page, groupPhoto = true } = Astro.props;
+const { page } = Astro.props;
 const { site, team } = getContent(page.locale);
 ---
 <section class="section team" id="team" aria-labelledby="team-title">
   <div class="container">
     <SectionHead id="team" {...site.sections.team} />
-    {groupPhoto && (
-      <Photo class="team__group" id="group" alt={team.groupAlt} widths={[480, 768, 1200, 1920]} sizes="(min-width: 1200px) 1152px, 100vw" />
-    )}
     <ul class="grid grid--3 team__list">
       {team.members.map((member) => (
         <li class="card member">

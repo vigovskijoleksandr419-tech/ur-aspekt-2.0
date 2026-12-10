@@ -13,11 +13,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/cormorant-garamond": "^5.3.1",
-    "@fontsource-variable/golos-text": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",
-    "@fontsource-variable/oswald": "^5.3.1",
-    "@fontsource-variable/source-sans-3": "^5.3.2",
     "@lucide/astro": "^1.89.0",
     "astro": "^7.4.14"
   }

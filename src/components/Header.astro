@@ -8,21 +8,18 @@ import Logo from './Logo.astro';
 
 interface Props {
   page: Page;
-  logoTone?: 'light' | 'dark';
-  /** Порядок пунктов меню под порядок секций варианта. */
-  order?: string[];
 }
-const { page, logoTone, order } = Astro.props;
+const { page } = Astro.props;
 const { site, contacts } = getContent(page.locale);
 const hasReviews = publishedReviews(page.locale).length > 0;
-const nav = (order ? order.flatMap((id) => site.nav.filter((item) => item.id === id)) : site.nav).filter((item) => item.id !== 'reviews' || hasReviews);
+const nav = site.nav.filter((item) => item.id !== 'reviews' || hasReviews);
 const home = pagePath({ ...page, type: 'home' });
 const base = page.type === 'home' ? '' : home;
 const contactsHref = page.type === 'home' || page.type === 'service' ? '#contacts' : `${home}#contacts`;
 ---
 <header class="header" data-header>
   <div class="container header__inner">
-    <Logo href={page.type === 'home' ? '#top' : home} locale={page.locale} tone={logoTone} />
+    <Logo href={page.type === 'home' ? '#top' : home} locale={page.locale} />
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" data-burger>
       <Menu class="icon burger__open" aria-hidden="true" />
       <X class="icon burger__close" aria-hidden="true" />

@@ -1,5 +1,5 @@
-/* V2: воздух, крупный гротеск, мягкие формы, серые круги действующего сайта. */
-[data-theme='v2'] {
+/* Минимализм: воздух, крупный гротеск, мягкие формы, серые круги действующего сайта. */
+[data-theme='main'] {
   h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; }
   h1 { font-size: clamp(2.3rem, 6vw, 5rem); line-height: 1.02; }
   h2 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.05; }
@@ -123,7 +123,6 @@
   .contacts__list a:hover { text-decoration: underline; }
   .office__address { font-weight: 700; }
   .map { border: 0; border-radius: 1.5rem; background: #e9ebee; overflow: hidden; }
-  .map .btn { background: #fff; border-color: var(--color-field-border); }
 
   .service-page { padding-top: 2rem; }
   .crumbs { font-size: 0.9rem; color: var(--color-muted); }

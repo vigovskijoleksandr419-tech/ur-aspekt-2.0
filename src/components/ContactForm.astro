@@ -14,7 +14,6 @@ const { form, ui } = site;
 <form class="form" name="consultation" method="POST" action={pagePath({ ...page, type: 'thanks' })} data-netlify="true" netlify-honeypot="bot-field">
   <input type="hidden" name="form-name" value="consultation" />
   <input type="hidden" name="language" value={page.locale} />
-  <input type="hidden" name="design" value={page.variant} />
   <p hidden>
     <label>{form.honeypot}: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
   </p>

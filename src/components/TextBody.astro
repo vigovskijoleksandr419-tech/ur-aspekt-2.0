@@ -7,8 +7,7 @@ interface Props {
 }
 const { page } = Astro.props;
 const { site } = getContent(page.locale);
-// В демо-режиме «на главную» из общих страниц ведёт к выбору дизайна.
-const home = page.variant ? pagePath({ ...page, type: 'home' }) : '/';
+const home = pagePath({ ...page, type: 'home' });
 ---
 <div class="section text-page">
   <div class="container container--narrow">

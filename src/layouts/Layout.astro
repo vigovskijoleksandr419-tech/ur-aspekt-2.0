@@ -1,5 +1,5 @@
 ---
-// Общий каркас страницы дизайна: шапка, содержимое, футер, виджеты и SEO.
+// Общий каркас страницы: шапка, содержимое, футер, виджеты и SEO.
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Schema from '../components/Schema.astro';
@@ -10,21 +10,20 @@ import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   page: Page;
-  theme: string;
-  headerTone?: 'light' | 'dark';
-  footerTone?: 'light' | 'dark';
-  order?: string[];
 }
-const { page, theme, headerTone, footerTone, order } = Astro.props;
+const { page } = Astro.props;
 const { site, services } = getContent(page.locale);
 const seo = page.type === 'service' ? services.find((s) => s.id === page.serviceId)!.seo : site.seo[page.type];
 ---
-<BaseLayout {...seo} page={page} theme={theme} noindex={page.type === 'thanks'}>
+<BaseLayout {...seo} page={page} noindex={page.type === 'thanks'}>
   <Schema slot="head" page={page} />
-  <Header page={page} logoTone={headerTone} order={order} />
+  <Header page={page} />
   <main id="main" tabindex="-1">
     <slot />
   </main>
-  <Footer page={page} logoTone={footerTone} />
+  <Footer page={page} />
   <Widgets locale={page.locale} />
 </BaseLayout>
+<script>
+  import '../scripts/reveal';
+</script>

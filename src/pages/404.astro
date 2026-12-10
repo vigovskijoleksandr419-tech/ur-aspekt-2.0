@@ -2,11 +2,10 @@
 import { getContent } from '../i18n/content';
 import { pagePath } from '../i18n/paths';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { FINAL_VARIANT } from '../i18n/config.mjs';
 
 const uk = getContent('uk').site;
 const ru = getContent('ru').site;
-const home = (locale: 'uk' | 'ru') => (FINAL_VARIANT ? pagePath({ type: 'home', locale, variant: '' }) : '/');
+const home = (locale: 'uk' | 'ru') => pagePath({ type: 'home', locale });
 ---
 <BaseLayout {...uk.seo.notFound} noindex>
   <main id="main" class="section message" tabindex="-1">

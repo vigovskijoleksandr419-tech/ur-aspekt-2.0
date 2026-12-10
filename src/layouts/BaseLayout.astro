@@ -3,6 +3,10 @@ import { GOOGLE_SITE_VERIFICATION } from '../i18n/config.mjs';
 import Seo from '../components/Seo.astro';
 import { getContent, type Locale } from '../i18n/content';
 import type { Page } from '../i18n/paths';
+import '@fontsource-variable/manrope';
+import '../styles/tokens.css';
+import '../styles/theme.css';
+// base.css подключается последним: при равной специфичности выигрывают его правила.
 import '../styles/base.css';
 
 interface Props {
@@ -10,14 +14,13 @@ interface Props {
   description: string;
   page?: Page;
   noindex?: boolean;
-  theme?: string;
   locale?: Locale;
 }
-const { theme = 'plain', locale = Astro.props.page?.locale ?? 'uk', ...seo } = Astro.props;
+const { locale = Astro.props.page?.locale ?? 'uk', ...seo } = Astro.props;
 const { site } = getContent(locale);
 ---
 <!doctype html>
-<html lang={locale} data-theme={theme}>
+<html lang={locale} data-theme="main">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

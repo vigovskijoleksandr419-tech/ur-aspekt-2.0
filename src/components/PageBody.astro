@@ -16,23 +16,20 @@ import TextBody from './TextBody.astro';
 
 interface Props {
   page: Page;
-  /** Порядок секций главной после hero. */
-  order?: string[];
-  /** true: общее фото в hero и не повторяется в «Команде». */
-  heroPhoto?: boolean;
-  photoSizes?: string;
 }
-const { page, order = [], heroPhoto = false, photoSizes } = Astro.props;
+const { page } = Astro.props;
+// Порядок секций главной после первого экрана.
+const order = ['services', 'team', 'about', 'process', 'cases', 'reviews', 'faq', 'contacts'] as const;
 const sections = { services: Services, about: About, team: Team, process: Process, cases: Cases, reviews: publishedReviews(page.locale).length ? Reviews : Principles, faq: Faq, contacts: Contacts };
 ---
 {page.type === 'service' && <ServiceBody page={page} />}
 {(page.type === 'privacy' || page.type === 'thanks') && <TextBody page={page} />}
 {page.type === 'home' && (
   <>
-    <Hero page={page} photo={heroPhoto} photoSizes={photoSizes} />
+    <Hero page={page} />
     {order.map((id) => {
-      const Section = sections[id as keyof typeof sections];
-      return <Section page={page} groupPhoto={!heroPhoto} />;
+      const Section = sections[id];
+      return <Section page={page} />;
     })}
   </>
 )}

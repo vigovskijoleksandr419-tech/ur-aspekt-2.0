@@ -5,10 +5,8 @@ import Photo from './Photo.astro';
 
 interface Props {
   page: Page;
-  photo?: boolean;
-  photoSizes?: string;
 }
-const { page, photo = false, photoSizes = '100vw' } = Astro.props;
+const { page } = Astro.props;
 const { site, team } = getContent(page.locale);
 const { hero } = site;
 ---
@@ -22,11 +20,9 @@ const { hero } = site;
         <a class="btn" href="#services">{hero.secondaryCta}</a>
       </div>
     </div>
-    {photo && (
-      <div class="hero__media">
-        <Photo class="hero__photo" id="group" alt={team.groupAlt} widths={[480, 768, 1200, 1600, 1920]} sizes={photoSizes} priority />
-      </div>
-    )}
+    <div class="hero__media">
+      <Photo class="hero__photo" id="group" alt={team.groupAlt} widths={[480, 768, 1200, 1600, 1920]} sizes="100vw" priority />
+    </div>
     <ul class="stats">
       {hero.stats.map((stat) => (
         <li class="stats__item">

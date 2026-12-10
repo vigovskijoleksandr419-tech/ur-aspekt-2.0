@@ -1,0 +1,13 @@
+---
+import PageBody from '../components/PageBody.astro';
+import { allPaths, type Page } from '../i18n/paths';
+import Layout from '../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return allPaths();
+}
+const page = Astro.props.page as Page;
+---
+<Layout page={page}>
+  <PageBody page={page} />
+</Layout>

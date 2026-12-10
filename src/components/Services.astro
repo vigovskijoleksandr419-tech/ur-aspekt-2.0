@@ -1,5 +1,5 @@
 ---
-import { cardSubtitle, cardTitle, getContent } from '../i18n/content';
+import { getContent } from '../i18n/content';
 import { icons } from '../i18n/icons';
 import { pagePath, type Page } from '../i18n/paths';
 import SectionHead from './SectionHead.astro';
@@ -29,9 +29,9 @@ const { site, services } = getContent(page.locale);
             <a class="service__link" href={pagePath({ ...page, type: 'service', serviceId: service.id })}>
               <span class="service__icon"><Icon class="icon" aria-hidden="true" /></span>
               <span class="service__body">
-                <h3 class="service__title">{cardTitle(service, page.variant)}</h3>
+                <h3 class="service__title">{service.title}</h3>
                 <span class="service__sep"> — </span>
-                <span class="service__subtitle">{cardSubtitle(service, page.variant)}</span>
+                <span class="service__subtitle">{service.subtitle}</span>
               </span>
             </a>
           </li>
