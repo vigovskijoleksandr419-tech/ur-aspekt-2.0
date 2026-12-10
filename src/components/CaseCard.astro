@@ -1,0 +1,32 @@
+---
+import { getContent, type Locale, type PublishedCase } from '../i18n/content';
+
+interface Props {
+  item: PublishedCase;
+  locale: Locale;
+  heading: 'h2' | 'h3';
+  /** Участвует в фильтре и порционном показе. */
+  listed?: boolean;
+  hidden?: boolean;
+}
+const { item, locale, heading: Title, listed = false, hidden = false } = Astro.props;
+const { site } = getContent(locale);
+const { ui } = site;
+// Иллюстрация не выдаёт себя за дело клиента: своя плашка, без результата и года.
+const illustration = item.kind === 'illustration';
+---
+<li class="card case" data-item={listed ? '' : undefined} data-category={item.service.category} hidden={hidden}>
+  {illustration && <p class="case__kind">{ui.illustration}</p>}
+  {!illustration && site.showSamples && <p class="sample-badge">{ui.sampleCase}</p>}
+  <p class="case__tag">{item.service.title}</p>
+  <Title class="case__title">{item.title}</Title>
+  <dl>
+    <dt>{ui.caseSituation}</dt>
+    <dd>{item.situation}</dd>
+    <dt>{illustration ? ui.caseApproach : ui.caseAction}</dt>
+    <dd>{item.actions}</dd>
+    <dt>{illustration ? ui.caseNote : ui.caseResult}</dt>
+    <dd>{illustration ? item.note : item.result}</dd>
+  </dl>
+  {!illustration && <p class="case__meta">{item.court ? `${item.year}, ${item.court}` : item.year}</p>}
+</li>

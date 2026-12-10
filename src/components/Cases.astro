@@ -1,6 +1,7 @@
 ---
-import { getContent, shownCases } from '../i18n/content';
+import { getContent, illustrativeCases, shownCases } from '../i18n/content';
 import { pagePath, type Page } from '../i18n/paths';
+import CaseCard from './CaseCard.astro';
 import SectionHead from './SectionHead.astro';
 
 interface Props {
@@ -9,11 +10,19 @@ interface Props {
   full?: boolean;
 }
 const { page, full = false } = Astro.props;
-const { site } = getContent(page.locale);
+const { locale } = page;
+const { site } = getContent(locale);
 const { ui } = site;
-const cases = shownCases(page.locale);
+const real = shownCases(locale);
+const examples = illustrativeCases(locale);
+// Пока настоящих дел нет, основную сетку занимают иллюстрации; потом они сворачиваются вниз.
+const onlyExamples = !real.length && examples.length > 0;
+const cases = onlyExamples ? examples : real;
+const folded = real.length ? examples : [];
+const { title } = site.sections.cases;
+const lead = onlyExamples ? ui.illustrationLead : site.sections.cases.lead;
 const limit = full ? 0 : 6;
-const Title = full ? 'h2' : 'h3';
+const heading = full ? 'h2' : 'h3';
 const home = pagePath({ ...page, type: 'home' });
 ---
 <section class="section cases" id="cases" aria-labelledby="cases-title">
@@ -21,11 +30,11 @@ const home = pagePath({ ...page, type: 'home' });
     {full ? (
       <div class="section__head">
         <p class="crumbs"><a href={home}>{ui.home}</a></p>
-        <h1 id="cases-title">{site.sections.cases.title}</h1>
-        <p class="section__lead">{site.sections.cases.lead}</p>
+        <h1 id="cases-title">{title}</h1>
+        <p class="section__lead">{lead}</p>
       </div>
     ) : (
-      <SectionHead id="cases" {...site.sections.cases} />
+      <SectionHead id="cases" title={title} lead={lead} />
     )}
     {cases.length ? (
       <div data-list data-limit={limit || undefined}>
@@ -36,26 +45,13 @@ const home = pagePath({ ...page, type: 'home' });
             </button>
           ))}
         </div>
-        <p class="visually-hidden" role="status" data-status data-label={ui.casesShown}></p>
+        <p class="visually-hidden" role="status" data-status data-label={onlyExamples ? ui.examplesShown : ui.casesShown}></p>
         <ul class="grid grid--3">
           {cases.map((item, index) => (
-            <li class="card case" data-item data-category={item.service.category} hidden={limit > 0 && index >= limit}>
-              {site.showSamples && <p class="sample-badge">{ui.sampleCase}</p>}
-              <p class="case__tag">{item.service.title}</p>
-              <Title class="case__title">{item.title}</Title>
-              <dl>
-                <dt>{ui.caseSituation}</dt>
-                <dd>{item.situation}</dd>
-                <dt>{ui.caseAction}</dt>
-                <dd>{item.actions}</dd>
-                <dt>{ui.caseResult}</dt>
-                <dd>{item.result}</dd>
-              </dl>
-              <p class="case__meta">{item.court ? `${item.year}, ${item.court}` : item.year}</p>
-            </li>
+            <CaseCard item={item} locale={locale} heading={heading} listed hidden={limit > 0 && index >= limit} />
           ))}
         </ul>
-        <p class="list__empty" data-empty hidden>{ui.casesCategoryEmpty}</p>
+        <p class="list__empty" data-empty hidden>{onlyExamples ? ui.examplesCategoryEmpty : ui.casesCategoryEmpty}</p>
         {limit > 0 && cases.length > limit && (
           <p class="list__more"><a class="btn" href={pagePath({ ...page, type: 'cases' })}>{ui.allCases}</a></p>
         )}
@@ -65,6 +61,18 @@ const home = pagePath({ ...page, type: 'home' });
         <p>{ui.casesEmpty}</p>
         <a class="btn btn--primary" href={full ? `${home}#contacts` : '#contacts'}>{ui.getConsult}</a>
       </div>
+    )}
+    {folded.length > 0 && (
+      <details class="examples">
+        <summary class="btn">
+          <span class="examples__show">{ui.showExamples}</span>
+          <span class="examples__hide">{ui.hideExamples}</span>
+        </summary>
+        <p class="section__lead">{ui.illustrationNote}</p>
+        <ul class="grid grid--3">
+          {folded.map((item) => <CaseCard item={item} locale={locale} heading={heading} />)}
+        </ul>
+      </details>
     )}
   </div>
 </section>

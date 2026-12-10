@@ -37,15 +37,20 @@ const localize = <T>(value: T, locale: Locale): Localized<T> => {
 type Text = string | { uk: string; ru: string };
 export interface CaseEntry {
   id: string;
+  /** case — настоящее дело, illustration — учебный пример типичной ситуации. */
+  kind: 'case' | 'illustration';
   /** slug услуги из services.json */
   service: string;
   title: Text;
   situation: Text;
   actions: Text;
-  result: Text;
-  year: number;
+  /** Только для настоящих дел. */
+  result?: Text;
+  year?: number;
   court?: Text;
-  verified: boolean;
+  verified?: boolean;
+  /** Только для иллюстраций: «Що важливо знати». */
+  note?: Text;
 }
 export interface ReviewEntry {
   id: string;
@@ -90,9 +95,19 @@ const withService = <T extends { id: string; service: string }>(entries: T[], lo
     return { ...entry, service: getContent(locale).services.find((s) => s.id === found.id)! };
   });
 
-/** Только проверенные дела, новые сверху. */
+const casesOfKind = (kind: CaseEntry['kind'], locale: Locale) =>
+  withService(getContent(locale).cases.filter((c) => c.kind === kind), locale);
+
+/** Только настоящие проверенные дела, новые сверху. */
 export const publishedCases = (locale: Locale) =>
-  withService(getContent(locale).cases.filter((c) => c.verified === true), locale).sort((a, b) => b.year - a.year);
+  casesOfKind('case', locale)
+    .filter((c) => c.verified === true)
+    .sort((a, b) => b.year! - a.year!);
+
+/** Учебные примеры типичных ситуаций, в порядке файла. */
+export const illustrativeCases = (locale: Locale) => casesOfKind('illustration', locale);
+
+export type PublishedCase = ReturnType<typeof publishedCases>[number];
 
 /** Только проверенные отзывы с согласия клиента, новые сверху. */
 export const publishedReviews = (locale: Locale) =>

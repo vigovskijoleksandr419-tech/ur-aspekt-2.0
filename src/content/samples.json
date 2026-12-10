@@ -2,6 +2,7 @@
   "cases": [
     {
       "id": "sample-1",
+      "kind": "case",
       "service": "simejnyj-advokat",
       "title": {
         "uk": "Заголовок справи 1",
@@ -24,6 +25,7 @@
     },
     {
       "id": "sample-2",
+      "kind": "case",
       "service": "dopomoha-vijskovym",
       "title": {
         "uk": "Заголовок справи 2",
@@ -46,6 +48,7 @@
     },
     {
       "id": "sample-3",
+      "kind": "case",
       "service": "gospodarske-pravo",
       "title": {
         "uk": "Заголовок справи 3",
