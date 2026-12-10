@@ -1,7 +1,7 @@
 ---
 import Menu from '@lucide/astro/icons/menu';
 import X from '@lucide/astro/icons/x';
-import { getContent, publishedReviews, telHref } from '../i18n/content';
+import { getContent, telHref } from '../i18n/content';
 import { pagePath, type Page } from '../i18n/paths';
 import LangSwitch from './LangSwitch.astro';
 import Logo from './Logo.astro';
@@ -11,8 +11,6 @@ interface Props {
 }
 const { page } = Astro.props;
 const { site, contacts } = getContent(page.locale);
-const hasReviews = publishedReviews(page.locale).length > 0;
-const nav = site.nav.filter((item) => item.id !== 'reviews' || hasReviews);
 const home = pagePath({ ...page, type: 'home' });
 const base = page.type === 'home' ? '' : home;
 const contactsHref = page.type === 'home' || page.type === 'service' ? '#contacts' : `${home}#contacts`;
@@ -28,7 +26,9 @@ const contactsHref = page.type === 'home' || page.type === 'service' ? '#contact
     <div class="header__menu" id="site-menu">
       <nav aria-label={site.ui.mainNav}>
         <ul class="header__nav">
-          {nav.map((item) => <li><a href={`${base}#${item.id}`}>{item.label}</a></li>)}
+          {site.nav.map((item) => (
+            <li><a href={`${base}#${item.id}`} aria-current={page.type === item.id ? 'page' : undefined}>{item.label}</a></li>
+          ))}
         </ul>
       </nav>
       <ul class="header__phones" aria-label={site.ui.phones}>
@@ -41,4 +41,5 @@ const contactsHref = page.type === 'home' || page.type === 'service' ? '#contact
 </header>
 <script>
   import '../scripts/menu';
+  import '../scripts/spy';
 </script>

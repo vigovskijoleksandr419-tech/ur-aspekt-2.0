@@ -32,8 +32,13 @@ const home = pagePath({ ...page, type: 'home' });
         {contacts.offices.map((o) => <li>{o.cityLine}, {o.street}</li>)}
       </ul>
     </div>
-    {(page.type === 'home' || page.type === 'service') && <QuickLinks page={page} landmark={page.type !== 'service'} />}
+    {['home', 'service', 'cases'].includes(page.type) && <QuickLinks page={page} landmark={page.type !== 'service'} />}
   </div>
+  <nav class="container footer__nav" aria-label={site.ui.footerNav}>
+    <ul>
+      {site.nav.map((item) => <li><a href={`${page.type === 'home' ? '' : home}#${item.id}`}>{item.label}</a></li>)}
+    </ul>
+  </nav>
   <div class="container footer__legal">
     <p>{site.footer.disclaimer}</p>
     <ul class="footer__links">

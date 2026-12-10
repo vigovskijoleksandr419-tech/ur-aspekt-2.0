@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Schema from '../components/Schema.astro';
 import Widgets from '../components/Widgets.astro';
-import { getContent } from '../i18n/content';
+import { getContent, publishedCases } from '../i18n/content';
 import type { Page } from '../i18n/paths';
 import BaseLayout from './BaseLayout.astro';
 
@@ -14,8 +14,10 @@ interface Props {
 const { page } = Astro.props;
 const { site, services } = getContent(page.locale);
 const seo = page.type === 'service' ? services.find((s) => s.id === page.serviceId)!.seo : site.seo[page.type];
+// Пока дел нет, страницу со списком не отдаём в поиск (из sitemap её убирает astro.config).
+const noindex = page.type === 'thanks' || (page.type === 'cases' && !publishedCases(page.locale).length);
 ---
-<BaseLayout {...seo} page={page} noindex={page.type === 'thanks'}>
+<BaseLayout {...seo} page={page} noindex={noindex}>
   <Schema slot="head" page={page} />
   <Header page={page} />
   <main id="main" tabindex="-1">

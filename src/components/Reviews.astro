@@ -1,5 +1,5 @@
 ---
-import { getContent, publishedReviews } from '../i18n/content';
+import { getContent, shownReviews } from '../i18n/content';
 import type { Page } from '../i18n/paths';
 import SectionHead from './SectionHead.astro';
 
@@ -7,24 +7,54 @@ interface Props {
   page: Page;
 }
 const { locale } = Astro.props.page;
-const { site } = getContent(locale);
-const reviews = publishedReviews(locale);
+const { site, contacts } = getContent(locale);
+const { ui } = site;
+const reviews = shownReviews(locale);
+const limit = 6;
+const formatDate = (date: string) => new Date(date).toLocaleDateString(locale === 'uk' ? 'uk-UA' : 'ru-RU', { timeZone: 'UTC' });
+// Значение темы всегда на украинском, как и остальные темы формы.
+const topic = getContent('uk').site.form.topicReview;
 ---
 <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
   <div class="container">
-    <SectionHead id="reviews" {...site.sections.reviews} />
-    <ul class="grid grid--3">
-      {reviews.map((review) => (
-        <li class="card review">
-          <figure>
-            <blockquote><p>{review.text}</p></blockquote>
-            <figcaption>
-              {review.name}
-              <span class="review__meta">{review.service}, <time datetime={review.date}>{new Date(review.date).toLocaleDateString(locale === 'uk' ? 'uk-UA' : 'ru-RU')}</time></span>
-            </figcaption>
-          </figure>
-        </li>
-      ))}
-    </ul>
+    <SectionHead id="reviews" title={site.sections.reviews.title} lead={reviews.length ? site.sections.reviews.lead : undefined} />
+    {reviews.length ? (
+      <div data-list data-limit={limit}>
+        <p class="visually-hidden" role="status" data-status data-label={ui.reviewsShown}></p>
+        <ul class="grid grid--3">
+          {reviews.map((review) => (
+            <li class="card review" data-item>
+              {site.showSamples && <p class="sample-badge">{ui.sampleReview}</p>}
+              <figure>
+                <blockquote><p>{review.text}</p></blockquote>
+                <figcaption>
+                  {review.name}
+                  <span class="review__meta">{review.service.title}, <time datetime={review.date}>{formatDate(review.date)}</time></span>
+                  {review.source && (
+                    <span class="review__source"><span aria-hidden="true">{review.source[0]}</span>{review.source}</span>
+                  )}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        {reviews.length > limit && (
+          <p class="list__more"><button class="btn" type="button" data-more>{ui.showMore}</button></p>
+        )}
+      </div>
+    ) : (
+      <div class="card placeholder">
+        <p>{ui.reviewsEmpty}</p>
+        {contacts.reviewUrl ? (
+          <a class="btn btn--primary" href={contacts.reviewUrl} target="_blank" rel="noopener">{ui.leaveReview}</a>
+        ) : (
+          <a class="btn btn--primary" href="#contacts" data-topic={topic}>{ui.leaveReview}</a>
+        )}
+      </div>
+    )}
   </div>
 </section>
+<script>
+  import '../scripts/list';
+  import '../scripts/topic';
+</script>

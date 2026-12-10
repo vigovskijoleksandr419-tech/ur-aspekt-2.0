@@ -1,14 +1,14 @@
 ---
 import { getImage } from 'astro:assets';
 import { SITE_URL } from '../i18n/config.mjs';
-import { getContent, telNumber } from '../i18n/content';
+import { getContent, publishedReviews, telNumber } from '../i18n/content';
 import { photos, type PhotoId } from '../i18n/photos';
 import { pagePath, type Page } from '../i18n/paths';
 
 interface Props {
   page: Page;
 }
-const { locale } = Astro.props.page;
+const { type, locale } = Astro.props.page;
 const { site, team, contacts, services } = getContent(locale);
 const abs = (path: string) => new URL(path, SITE_URL).href;
 const orgId = abs('/#organization');
@@ -44,6 +44,22 @@ const people = await Promise.all(
   }),
 );
 
+// Только настоящие отзывы и только там, где они видны. Без оценок AggregateRating не выводится.
+const reviews = type === 'home' ? publishedReviews(locale) : [];
+const ratings = reviews.flatMap((r) => (r.rating ? [r.rating] : []));
+const rating = (value: number) => ({ '@type': 'Rating', ratingValue: value, bestRating: 5, worstRating: 1 });
+const reviewSchema = reviews.map((r) => ({
+  '@type': 'Review',
+  itemReviewed: { '@id': orgId },
+  author: { '@type': 'Person', name: r.name },
+  reviewBody: r.text,
+  datePublished: r.date,
+  ...(r.rating && { reviewRating: rating(r.rating) }),
+}));
+const aggregate = ratings.length
+  ? { ...rating(Number((ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1))), '@type': 'AggregateRating', ratingCount: ratings.length }
+  : undefined;
+
 const graph = [
   {
     '@type': 'LegalService',
@@ -60,8 +76,10 @@ const graph = [
     openingHoursSpecification: orgHours,
     sameAs: contacts.socials.map((s) => s.url).filter(Boolean),
     knowsAbout: services.map((s) => s.title),
+    aggregateRating: aggregate,
   },
   ...people,
+  ...reviewSchema,
 ];
 const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---

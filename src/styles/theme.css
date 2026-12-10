@@ -15,6 +15,7 @@
   .logo { font-weight: 800; letter-spacing: -0.03em; font-size: 1.3rem; }
   .burger { border: 0; border-radius: 999px; background: var(--color-surface); }
   .header__nav { font-weight: 600; font-size: 0.95rem; }
+  .header__nav a[aria-current] { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
   .header__phones { color: var(--color-muted); }
   .lang a { border-radius: 999px; font-size: 0.85rem; }
   .lang a[aria-current] { color: var(--color-accent); }
@@ -82,7 +83,6 @@
   .advantage { border: 0; border-top: 1px solid var(--color-line); background: transparent; padding: 2rem 0; }
   .advantage p { margin: 0; color: var(--color-muted); }
 
-  .process { background: var(--color-surface); }
   .steps { gap: 2.5rem 1.5rem; }
   .step { position: relative; border: 0; background: transparent; padding: 3rem 0 0; }
   .step::before { content: ''; position: absolute; inset: 0.9rem -1.5rem auto 0; height: 2px; background: var(--color-line); }
@@ -92,10 +92,13 @@
   .step p { color: var(--color-muted); }
   @media (max-width: 899px) { .step::before { right: 0; } }
 
-  .cases .grid { gap: 3rem; }
-  .case { border: 0; border-top: 2px solid var(--color-text); background: transparent; padding: 1.5rem 0 0; }
-  .case__tag { color: var(--color-accent); font-weight: 700; }
+  .cases .grid { gap: 1.25rem; }
+  .case, .cases .placeholder { border: 0; border-radius: 1.5rem; background: var(--color-surface); padding: 2rem; }
+  .case__tag { padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--tint); color: var(--color-accent); font-weight: 700; line-height: 1.4; }
+  .case__title { font-size: 1.3rem; line-height: 1.3; letter-spacing: -0.015em; }
   .case dd { color: var(--color-muted); }
+  .reviews .placeholder { border: 0; border-radius: 1.5rem; background: #fff; padding: 2rem; }
+  .placeholder p { font-size: 1.2rem; font-weight: 600; line-height: 1.5; }
 
   .reviews, .principles { background: var(--color-surface); }
   .principles .grid { gap: 1.25rem; }
@@ -143,6 +146,7 @@
   .service-page__form .form { background: var(--color-surface); }
 
   .footer { padding-top: 5rem; --focus: #a9cba2; }
+  .footer__nav { font-weight: 700; }
   .footer .logo--full { font-size: 1.4rem; line-height: 1.25; color: #fff; }
   .footer .logo--full .logo__mark { height: 6rem; }
   .footer a { text-decoration: none; }

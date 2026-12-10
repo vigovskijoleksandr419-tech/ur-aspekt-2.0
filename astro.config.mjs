@@ -1,6 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { DEFAULT_LOCALE, LOCALES, SITE_URL } from './src/i18n/config.mjs';
+import cases from './src/content/cases.json' with { type: 'json' };
+
+const hasCases = cases.some((item) => item.verified === true);
 
 export default defineConfig({
   site: SITE_URL,
@@ -12,7 +15,7 @@ export default defineConfig({
     // Префикс есть у обоих языков: /uk/ и /ru/.
     routing: { prefixDefaultLocale: true },
   },
-  integrations: [sitemap({ filter: (page) => !/\/(thanks|404)\/?$/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(thanks|404)\/?$/.test(page) && (hasCases || !/\/cases\/?$/.test(page)) })],
   // Скрипты только внешними файлами, чтобы CSP обходилась без 'unsafe-inline'.
   vite: { build: { assetsInlineLimit: 0 } },
 });

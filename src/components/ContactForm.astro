@@ -8,7 +8,7 @@ interface Props {
 const { page } = Astro.props;
 const { site, services } = getContent(page.locale);
 // Значение темы всегда на украинском, чтобы письма с заявками были единообразны.
-const ukTitles = getContent('uk').services;
+const { services: ukTitles, site: { form: ukForm } } = getContent('uk');
 const { form, ui } = site;
 ---
 <form class="form" name="consultation" method="POST" action={pagePath({ ...page, type: 'thanks' })} data-netlify="true" netlify-honeypot="bot-field">
@@ -30,6 +30,7 @@ const { form, ui } = site;
     <span>{form.topic}</span>
     <select name="topic">
       {services.map((s, i) => <option value={ukTitles[i].title} selected={s.id === page.serviceId}>{s.title}</option>)}
+      <option value={ukForm.topicReview}>{form.topicReview}</option>
       <option value="Інше питання" selected={!page.serviceId}>{form.topicOther}</option>
     </select>
   </label>

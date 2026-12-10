@@ -18,18 +18,26 @@ interface Props {
   page: Page;
 }
 const { page } = Astro.props;
-// Порядок секций главной после первого экрана.
-const order = ['services', 'team', 'about', 'process', 'cases', 'reviews', 'faq', 'contacts'] as const;
-const sections = { services: Services, about: About, team: Team, process: Process, cases: Cases, reviews: publishedReviews(page.locale).length ? Reviews : Principles, faq: Faq, contacts: Contacts };
+// Порядок секций главной после первого экрана, как в меню.
+// «Принципи роботи» стоят, пока нет ни одного настоящего отзыва.
+const sections = [
+  Services,
+  About,
+  Team,
+  Process,
+  ...(publishedReviews(page.locale).length ? [] : [Principles]),
+  Cases,
+  Reviews,
+  Faq,
+  Contacts,
+];
 ---
 {page.type === 'service' && <ServiceBody page={page} />}
+{page.type === 'cases' && <Cases page={page} full />}
 {(page.type === 'privacy' || page.type === 'thanks') && <TextBody page={page} />}
 {page.type === 'home' && (
   <>
     <Hero page={page} />
-    {order.map((id) => {
-      const Section = sections[id];
-      return <Section page={page} />;
-    })}
+    {sections.map((Section) => <Section page={page} />)}
   </>
 )}

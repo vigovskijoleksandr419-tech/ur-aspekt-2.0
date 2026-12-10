@@ -1,32 +1,73 @@
 ---
-import { getContent } from '../i18n/content';
-import type { Page } from '../i18n/paths';
+import { getContent, shownCases } from '../i18n/content';
+import { pagePath, type Page } from '../i18n/paths';
 import SectionHead from './SectionHead.astro';
 
 interface Props {
   page: Page;
+  /** Страница /cases/: все дела и заголовок первого уровня. */
+  full?: boolean;
 }
-const { site } = getContent(Astro.props.page.locale);
+const { page, full = false } = Astro.props;
+const { site } = getContent(page.locale);
 const { ui } = site;
+const cases = shownCases(page.locale);
+const limit = full ? 0 : 6;
+const Title = full ? 'h2' : 'h3';
+const home = pagePath({ ...page, type: 'home' });
 ---
 <section class="section cases" id="cases" aria-labelledby="cases-title">
   <div class="container">
-    <SectionHead id="cases" {...site.sections.cases} />
-    <ul class="grid grid--2">
-      {site.cases.map((item) => (
-        <li class="card case">
-          <p class="case__tag">{item.tag}</p>
-          <h3>{item.title}</h3>
-          <dl>
-            <dt>{ui.caseSituation}</dt>
-            <dd>{item.situation}</dd>
-            <dt>{ui.caseAction}</dt>
-            <dd>{item.action}</dd>
-            <dt>{ui.caseResult}</dt>
-            <dd>{item.result}</dd>
-          </dl>
-        </li>
-      ))}
-    </ul>
+    {full ? (
+      <div class="section__head">
+        <p class="crumbs"><a href={home}>{ui.home}</a></p>
+        <h1 id="cases-title">{site.sections.cases.title}</h1>
+        <p class="section__lead">{site.sections.cases.lead}</p>
+      </div>
+    ) : (
+      <SectionHead id="cases" {...site.sections.cases} />
+    )}
+    {cases.length ? (
+      <div data-list data-limit={limit || undefined}>
+        <div class="filter" role="group" aria-label={ui.caseFilter} data-filter>
+          {site.categories.map((cat) => (
+            <button class="filter__button" type="button" data-category={cat.id} aria-pressed={cat.id === 'all' ? 'true' : 'false'}>
+              {cat.id === 'all' ? ui.all : cat.label}
+            </button>
+          ))}
+        </div>
+        <p class="visually-hidden" role="status" data-status data-label={ui.casesShown}></p>
+        <ul class="grid grid--3">
+          {cases.map((item, index) => (
+            <li class="card case" data-item data-category={item.service.category} hidden={limit > 0 && index >= limit}>
+              {site.showSamples && <p class="sample-badge">{ui.sampleCase}</p>}
+              <p class="case__tag">{item.service.title}</p>
+              <Title class="case__title">{item.title}</Title>
+              <dl>
+                <dt>{ui.caseSituation}</dt>
+                <dd>{item.situation}</dd>
+                <dt>{ui.caseAction}</dt>
+                <dd>{item.actions}</dd>
+                <dt>{ui.caseResult}</dt>
+                <dd>{item.result}</dd>
+              </dl>
+              <p class="case__meta">{item.court ? `${item.year}, ${item.court}` : item.year}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="list__empty" data-empty hidden>{ui.casesCategoryEmpty}</p>
+        {limit > 0 && cases.length > limit && (
+          <p class="list__more"><a class="btn" href={pagePath({ ...page, type: 'cases' })}>{ui.allCases}</a></p>
+        )}
+      </div>
+    ) : (
+      <div class="card placeholder">
+        <p>{ui.casesEmpty}</p>
+        <a class="btn btn--primary" href={full ? `${home}#contacts` : '#contacts'}>{ui.getConsult}</a>
+      </div>
+    )}
   </div>
 </section>
+<script>
+  import '../scripts/list';
+</script>

@@ -3,6 +3,8 @@ import services from '../content/services.json';
 import team from '../content/team.json';
 import faq from '../content/faq.json';
 import reviews from '../content/reviews.json';
+import cases from '../content/cases.json';
+import samples from '../content/samples.json';
 import contacts from '../content/contacts.json';
 import { LOCALES } from './config.mjs';
 
@@ -31,18 +33,48 @@ const localize = <T>(value: T, locale: Locale): Localized<T> => {
   return value as Localized<T>;
 };
 
-/** Запись reviews.json. Пока файл пуст, TypeScript не может вывести поля сам. */
+/** Записи cases.json и reviews.json. Пока файлы пусты, TypeScript не может вывести поля сам. */
 type Text = string | { uk: string; ru: string };
+export interface CaseEntry {
+  id: string;
+  /** slug услуги из services.json */
+  service: string;
+  title: Text;
+  situation: Text;
+  actions: Text;
+  result: Text;
+  year: number;
+  court?: Text;
+  verified: boolean;
+}
 export interface ReviewEntry {
+  id: string;
   name: Text;
-  service: Text;
+  service: string;
   text: Text;
   date: string;
+  source?: string;
+  /** Оценка 1–5, только если клиент действительно её поставил. */
+  rating?: number;
   consent: boolean;
   verified: boolean;
 }
 
-const raw = { site, services, team, faq, reviews: reviews as ReviewEntry[], contacts };
+// Примеры нужны только для проверки вёрстки: боевую сборку Netlify с ними не пропускаем.
+if (site.showSamples && globalThis.process?.env.CONTEXT === 'production') {
+  throw new Error('showSamples в site.json включён: примеры нельзя публиковать на боевом сайте.');
+}
+
+const raw = {
+  site,
+  services,
+  team,
+  faq,
+  contacts,
+  cases: cases as CaseEntry[],
+  reviews: reviews as ReviewEntry[],
+  samples: samples as { cases: CaseEntry[]; reviews: ReviewEntry[] },
+};
 const cache = new Map<Locale, Localized<typeof raw>>();
 
 export const getContent = (locale: Locale) => {
@@ -50,8 +82,27 @@ export const getContent = (locale: Locale) => {
   return cache.get(locale)!;
 };
 
-/** Публикуются только проверенные отзывы с согласия клиента. */
-export const publishedReviews = (locale: Locale) => getContent(locale).reviews.filter((r) => r.verified === true && r.consent === true);
+/** Заменяет slug услуги в записи на саму услугу. Опечатка в slug останавливает сборку. */
+const withService = <T extends { id: string; service: string }>(entries: T[], locale: Locale) =>
+  entries.map((entry) => {
+    const found = services.find((s) => s.slug.uk === entry.service || s.slug.ru === entry.service);
+    if (!found) throw new Error(`Запись "${entry.id}": нет услуги со slug "${entry.service}"`);
+    return { ...entry, service: getContent(locale).services.find((s) => s.id === found.id)! };
+  });
+
+/** Только проверенные дела, новые сверху. */
+export const publishedCases = (locale: Locale) =>
+  withService(getContent(locale).cases.filter((c) => c.verified === true), locale).sort((a, b) => b.year - a.year);
+
+/** Только проверенные отзывы с согласия клиента, новые сверху. */
+export const publishedReviews = (locale: Locale) =>
+  withService(getContent(locale).reviews.filter((r) => r.verified === true && r.consent === true), locale).sort((a, b) => b.date.localeCompare(a.date));
+
+/** Что выводить в блоке: настоящие записи или, при showSamples, примеры с плашкой. */
+export const shownCases = (locale: Locale) =>
+  site.showSamples ? withService(getContent(locale).samples.cases, locale) : publishedCases(locale);
+export const shownReviews = (locale: Locale) =>
+  site.showSamples ? withService(getContent(locale).samples.reviews, locale) : publishedReviews(locale);
 
 export type Service = ReturnType<typeof getContent>['services'][number];
 

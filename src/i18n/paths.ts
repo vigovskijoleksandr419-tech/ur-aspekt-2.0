@@ -2,7 +2,7 @@ import services from '../content/services.json';
 import { LOCALES } from './config.mjs';
 import type { Locale } from './content';
 
-export type PageType = 'home' | 'service' | 'privacy' | 'thanks';
+export type PageType = 'home' | 'service' | 'cases' | 'privacy' | 'thanks';
 
 export interface Page {
   type: PageType;
@@ -21,13 +21,14 @@ const tail = ({ type, locale, serviceId }: Page) => {
 /** Адрес страницы: /uk/… и /ru/…, как на прежнем сайте. */
 export const pagePath = (page: Page) => `/${page.locale}/${tail(page)}`;
 
-/** Все страницы сайта для getStaticPaths: главные, 20 услуг, privacy и thanks. */
+/** Все страницы сайта для getStaticPaths: главные, 20 услуг, дела, privacy и thanks. */
 export const allPaths = () =>
   LOCALES.flatMap((l) => {
     const locale = l as Locale;
     const pages: Page[] = [
       { locale, type: 'home' },
       ...services.map((s): Page => ({ locale, type: 'service', serviceId: s.id })),
+      { locale, type: 'cases' },
       { locale, type: 'privacy' },
       { locale, type: 'thanks' },
     ];

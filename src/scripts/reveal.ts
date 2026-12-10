@@ -1,5 +1,5 @@
 // Мягкое появление блоков при прокрутке. Без JS и при reduced motion всё видно сразу.
-const targets = document.querySelectorAll('.section__head, .member, .case, .step, .principle, .office');
+const targets = document.querySelectorAll('.section__head, .member, .case, .step, .principle, .placeholder, .office');
 
 if (targets.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(

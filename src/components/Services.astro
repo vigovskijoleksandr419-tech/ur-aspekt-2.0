@@ -11,7 +11,7 @@ const { page } = Astro.props;
 const { site, services } = getContent(page.locale);
 ---
 <section class="section services" id="services" aria-labelledby="services-title">
-  <div class="container">
+  <div class="container" data-list>
     <SectionHead id="services" {...site.sections.services} />
     <div class="filter" role="group" aria-label={site.ui.filter} data-filter>
       {site.categories.map((cat) => (
@@ -20,12 +20,12 @@ const { site, services } = getContent(page.locale);
         </button>
       ))}
     </div>
-    <p class="visually-hidden" role="status" data-filter-status data-label={site.ui.shown}></p>
+    <p class="visually-hidden" role="status" data-status data-label={site.ui.shown}></p>
     <ul class="grid grid--3 services__list">
       {services.map((service) => {
         const Icon = icons[service.icon];
         return (
-          <li class="service" data-category={service.category}>
+          <li class="service" data-item data-category={service.category}>
             <a class="service__link" href={pagePath({ ...page, type: 'service', serviceId: service.id })}>
               <span class="service__icon"><Icon class="icon" aria-hidden="true" /></span>
               <span class="service__body">
@@ -41,5 +41,5 @@ const { site, services } = getContent(page.locale);
   </div>
 </section>
 <script>
-  import '../scripts/filter';
+  import '../scripts/list';
 </script>
