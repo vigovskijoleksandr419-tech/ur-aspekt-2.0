@@ -49,6 +49,8 @@ export interface CaseEntry {
   year?: number;
   court?: Text;
   verified?: boolean;
+  /** id юриста из team.json: его фото стоит на слайде дела. */
+  lawyer?: string;
   /** Только для иллюстраций: «Що важливо знати». */
   note?: Text;
   /** Вымышленная запись для показа макета. */
@@ -61,6 +63,8 @@ export interface ReviewEntry {
   text: Text;
   date: string;
   source?: string;
+  /** Путь к фото в public/, например /images/reviews/photo.jpg. Только с согласия клиента. */
+  avatar?: string;
   /** Оценка 1–5, только если клиент действительно её поставил. */
   rating?: number;
   consent: boolean;
@@ -121,6 +125,7 @@ export const publishedCases = (locale: Locale) => verifiedCases(locale).filter(r
 export const illustrativeCases = (locale: Locale) => casesOfKind('illustration', locale);
 
 export type PublishedCase = ReturnType<typeof publishedCases>[number];
+export type PublishedReview = ReturnType<typeof publishedReviews>[number];
 
 const verifiedReviews = (locale: Locale) =>
   withService(getContent(locale).reviews.filter((r) => r.verified === true && r.consent === true && visible(r)), locale).sort((a, b) =>

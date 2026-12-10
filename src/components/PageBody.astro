@@ -8,9 +8,9 @@ import Faq from './Faq.astro';
 import Hero from './Hero.astro';
 import Principles from './Principles.astro';
 import Process from './Process.astro';
-import Reviews from './Reviews.astro';
 import ServiceBody from './ServiceBody.astro';
 import Services from './Services.astro';
+import Stories from './Stories.astro';
 import Team from './Team.astro';
 import TextBody from './TextBody.astro';
 
@@ -27,14 +27,13 @@ const sections = [
   Team,
   Process,
   ...(principles ? [Principles] : []),
-  Cases,
-  Reviews,
+  Stories,
   Faq,
   Contacts,
 ];
 ---
 {page.type === 'service' && <ServiceBody page={page} />}
-{page.type === 'cases' && <Cases page={page} full />}
+{page.type === 'cases' && <Cases page={page} />}
 {(page.type === 'privacy' || page.type === 'thanks') && <TextBody page={page} />}
 {page.type === 'home' && (
   <>

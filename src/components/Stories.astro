@@ -1,0 +1,108 @@
+---
+// «Справи та відгуки»: два набора слайдов за переключателем. Якоря #cases и #reviews открывают свой набор.
+import { getContent, illustrativeCases, shownCases, shownReviews } from '../i18n/content';
+import { pagePath, type Page } from '../i18n/paths';
+import Carousel from './Carousel.astro';
+import CaseCard from './CaseCard.astro';
+import CaseSlide from './CaseSlide.astro';
+import ReviewSlide from './ReviewSlide.astro';
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+const { locale } = page;
+const { site, contacts } = getContent(locale);
+const { ui } = site;
+
+const real = shownCases(locale);
+const reviews = shownReviews(locale);
+const demo = real.some((item) => item.demo) || reviews.some((review) => review.demo);
+// В демо иллюстрации не выводим. Без настоящих дел они занимают карусель, с ними сворачиваются ниже.
+const examples = real.some((item) => item.demo) ? [] : illustrativeCases(locale);
+const onlyExamples = !real.length && examples.length > 0;
+const cases = onlyExamples ? examples : real.slice(0, 6);
+const folded = real.length ? examples : [];
+
+const casesLead = demo ? undefined : onlyExamples ? ui.illustrationLead : real.length ? site.sections.cases.lead : undefined;
+const reviewsLead = demo || !reviews.length ? undefined : site.sections.reviews.lead;
+const label = (index: number, count: number) => `${index + 1} ${ui.slideOf} ${count}`;
+// Значение темы всегда на украинском, как и остальные темы формы.
+const reviewTopic = getContent('uk').site.form.topicReview;
+const tabs = [
+  { id: 'cases', title: site.sections.cases.title },
+  { id: 'reviews', title: site.sections.reviews.title },
+];
+---
+<section class="section stories" aria-labelledby="stories-title" data-stories data-tab="cases">
+  <span class="stories__anchor" id="cases"></span>
+  <span class="stories__anchor" id="reviews"></span>
+  <div class="container">
+    <div class="section__head">
+      <h2 id="stories-title">{site.sections.stories.title}</h2>
+    </div>
+    {demo && <p class="demo-notice">{ui.demoNotice}</p>}
+    <div class="filter" role="tablist" aria-label={ui.storiesTabs}>
+      {tabs.map((tab, i) => (
+        <button class="filter__button" type="button" role="tab" id={`tab-${tab.id}`} aria-controls={`panel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab-button={tab.id}>
+          {tab.title}
+        </button>
+      ))}
+    </div>
+    <div class="stories__panels">
+      <div class="stories__panel" role="tabpanel" id="panel-cases" aria-labelledby="tab-cases" data-panel="cases">
+        {casesLead && <p class="section__lead">{casesLead}</p>}
+        {cases.length ? (
+          <Carousel label={site.sections.cases.title} count={cases.length} locale={locale}>
+            {cases.map((item, i) => <CaseSlide item={item} locale={locale} label={label(i, cases.length)} />)}
+          </Carousel>
+        ) : (
+          <div class="card placeholder">
+            <p>{ui.storiesEmpty}</p>
+            <a class="btn btn--primary" href="#contacts">{ui.getConsult}</a>
+          </div>
+        )}
+        {real.length > cases.length && !onlyExamples && (
+          <p class="list__more"><a class="btn" href={pagePath({ ...page, type: 'cases' })}>{ui.allCases}</a></p>
+        )}
+        {folded.length > 0 && (
+          <details class="examples">
+            <summary class="btn">
+              <span class="examples__show">{ui.showExamples}</span>
+              <span class="examples__hide">{ui.hideExamples}</span>
+            </summary>
+            <p class="section__lead">{ui.illustrationNote}</p>
+            <ul class="grid grid--3 cases">
+              {folded.map((item) => <CaseCard item={item} locale={locale} heading="h3" />)}
+            </ul>
+          </details>
+        )}
+      </div>
+      <div class="stories__panel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" data-panel="reviews">
+        {reviewsLead && <p class="section__lead">{reviewsLead}</p>}
+        {reviews.length ? (
+          <Carousel label={site.sections.reviews.title} count={reviews.length} locale={locale}>
+            {reviews.map((review, i) => <ReviewSlide review={review} locale={locale} label={label(i, reviews.length)} />)}
+          </Carousel>
+        ) : (
+          <div class="card placeholder">
+            <p>{ui.storiesEmpty}</p>
+            <div class="placeholder__actions">
+              <a class="btn btn--primary" href="#contacts">{ui.getConsult}</a>
+              {contacts.reviewUrl ? (
+                <a class="btn" href={contacts.reviewUrl} target="_blank" rel="noopener">{ui.leaveReview}</a>
+              ) : (
+                <a class="btn" href="#contacts" data-topic={reviewTopic}>{ui.leaveReview}</a>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/stories';
+  import '../scripts/carousel';
+  import '../scripts/topic';
+</script>

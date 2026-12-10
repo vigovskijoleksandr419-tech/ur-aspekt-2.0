@@ -1,0 +1,49 @@
+---
+import { getContent, type Locale, type PublishedCase } from '../i18n/content';
+import { icons } from '../i18n/icons';
+import type { PhotoId } from '../i18n/photos';
+import Photo from './Photo.astro';
+
+interface Props {
+  item: PublishedCase;
+  locale: Locale;
+  label: string;
+}
+const { item, locale, label } = Astro.props;
+const { site, team } = getContent(locale);
+const { ui } = site;
+const illustration = item.kind === 'illustration';
+// Юрист есть только у дел: иллюстрацию никто не вёл, вместо фото стоит значок услуги.
+const member = illustration || !item.lawyer ? undefined : team.members.find((m) => m.id === item.lawyer);
+if (!illustration && item.lawyer && !member) throw new Error(`Дело "${item.id}": в team.json нет юриста "${item.lawyer}"`);
+const Icon = icons[item.service.icon];
+---
+<div class="slide" role="group" aria-roledescription={ui.slide} aria-label={label} data-slide>
+  {item.demo && <p class="demo-badge slide__badge">{ui.demoBadge}</p>}
+  <div class="slide__media">
+    {member ? (
+      <>
+        <Photo class="slide__photo" id={member.photo as PhotoId} alt={member.name} widths={[224, 320, 480, 640]} sizes="(min-width: 768px) 320px, 224px" />
+        <p class="slide__name">{member.name}</p>
+        <p class="slide__role">{member.role}</p>
+      </>
+    ) : (
+      <div class="slide__placeholder"><Icon class="slide__icon" aria-hidden="true" /></div>
+    )}
+  </div>
+  <div class="slide__body">
+    {illustration && <p class="case__kind">{ui.illustration}</p>}
+    {!illustration && site.showSamples && <p class="sample-badge">{ui.sampleCase}</p>}
+    <p class="case__tag">{item.service.title}</p>
+    <h3 class="slide__title">{item.title}</h3>
+    <dl>
+      <dt>{ui.caseSituation}</dt>
+      <dd>{item.situation}</dd>
+      <dt>{illustration ? ui.caseApproach : ui.caseAction}</dt>
+      <dd>{item.actions}</dd>
+      <dt>{illustration ? ui.caseNote : ui.caseResult}</dt>
+      <dd>{illustration ? item.note : item.result}</dd>
+    </dl>
+    {!illustration && <p class="case__meta">{item.court ? `${item.year}, ${item.court}` : item.year}</p>}
+  </div>
+</div>

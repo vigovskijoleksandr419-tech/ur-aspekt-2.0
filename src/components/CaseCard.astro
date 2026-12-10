@@ -5,17 +5,16 @@ interface Props {
   item: PublishedCase;
   locale: Locale;
   heading: 'h2' | 'h3';
-  /** Участвует в фильтре и порционном показе. */
+  /** Участвует в фильтре. */
   listed?: boolean;
-  hidden?: boolean;
 }
-const { item, locale, heading: Title, listed = false, hidden = false } = Astro.props;
+const { item, locale, heading: Title, listed = false } = Astro.props;
 const { site } = getContent(locale);
 const { ui } = site;
 // Иллюстрация не выдаёт себя за дело клиента: своя плашка, без результата и года.
 const illustration = item.kind === 'illustration';
 ---
-<li class="card case" data-item={listed ? '' : undefined} data-category={item.service.category} hidden={hidden}>
+<li class="card case" data-item={listed ? '' : undefined} data-category={item.service.category}>
   {item.demo && <p class="demo-badge">{ui.demoBadge}</p>}
   {illustration && <p class="case__kind">{ui.illustration}</p>}
   {!illustration && site.showSamples && <p class="sample-badge">{ui.sampleCase}</p>}

@@ -1,0 +1,32 @@
+---
+// Карусель на CSS scroll-snap: свайп и прокрутка работают без JS, кнопки и точки добавляет scripts/carousel.
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import { getContent, type Locale } from '../i18n/content';
+
+interface Props {
+  label: string;
+  count: number;
+  locale: Locale;
+}
+const { label, count, locale } = Astro.props;
+const { ui } = getContent(locale).site;
+---
+<div class="carousel" role="region" aria-roledescription={ui.carousel} aria-label={label} data-carousel>
+  <div class="carousel__track" tabindex="0" data-track>
+    <slot />
+  </div>
+  {count > 1 && (
+    <div class="carousel__controls">
+      <button class="carousel__arrow" type="button" data-prev aria-label={ui.prevSlide}><ChevronLeft class="icon" aria-hidden="true" /></button>
+      <div class="carousel__dots">
+        {Array.from({ length: count }, (_, i) => (
+          <button class="carousel__dot" type="button" data-dot={i} aria-label={`${ui.goToSlide} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>
+        ))}
+      </div>
+      <p class="carousel__counter" aria-hidden="true"><span data-current>1</span> / {count}</p>
+      <button class="carousel__arrow" type="button" data-next aria-label={ui.nextSlide}><ChevronRight class="icon" aria-hidden="true" /></button>
+    </div>
+  )}
+  <p class="visually-hidden" aria-live="polite" data-live data-label={ui.slide} data-of={ui.slideOf}></p>
+</div>

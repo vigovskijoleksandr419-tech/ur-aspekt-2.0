@@ -1,0 +1,46 @@
+---
+import Quote from '@lucide/astro/icons/quote';
+import { getContent, type Locale, type PublishedReview } from '../i18n/content';
+
+interface Props {
+  review: PublishedReview;
+  locale: Locale;
+  label: string;
+}
+const { review, locale, label } = Astro.props;
+const { site } = getContent(locale);
+const { ui } = site;
+// Дату вида ГГГГ-ММ показываем месяцем и годом, не придумывая число.
+const date = new Date(review.date).toLocaleDateString(locale === 'uk' ? 'uk-UA' : 'ru-RU', {
+  timeZone: 'UTC',
+  ...(review.date.length === 7 && { month: 'long', year: 'numeric' }),
+});
+---
+<div class="slide" role="group" aria-roledescription={ui.slide} aria-label={label} data-slide>
+  {review.demo && <p class="demo-badge slide__badge">{ui.demoBadge}</p>}
+  <div class="slide__media">
+    {review.avatar ? (
+      <div class="slide__photo"><img src={review.avatar} alt={review.name} width="320" height="400" loading="lazy" /></div>
+    ) : (
+      <>
+        <div class="slide__placeholder">
+          <svg class="slide__silhouette" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="34" r="21" />
+            <path d="M8 100c0-26 18-40 42-40s42 14 42 40z" />
+          </svg>
+        </div>
+        <p class="slide__hint">{ui.clientPhoto}</p>
+      </>
+    )}
+  </div>
+  <figure class="slide__body">
+    {site.showSamples && <p class="sample-badge">{ui.sampleReview}</p>}
+    <Quote class="slide__quote" aria-hidden="true" />
+    <blockquote><p>{review.text}</p></blockquote>
+    <figcaption>
+      {review.name}
+      <span class="review__meta">{review.service.title}, <time datetime={review.date}>{date}</time></span>
+      {review.source && <span class="review__source"><span aria-hidden="true">{review.source[0]}</span>{review.source}</span>}
+    </figcaption>
+  </figure>
+</div>

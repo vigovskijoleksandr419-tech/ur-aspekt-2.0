@@ -11,7 +11,12 @@ if (items.length) {
     queued = false;
     const line = innerHeight * 0.35;
     const atBottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const current = atBottom ? items.at(-1) : items.findLast(({ section }) => section.getBoundingClientRect().top <= line);
+    let current = atBottom ? items.at(-1) : items.findLast(({ section }) => section.getBoundingClientRect().top <= line);
+    // «Справи» и «Відгуки» — один блок: подсвечивается пункт открытого набора.
+    const tab = document.querySelector<HTMLElement>('[data-stories]')?.dataset.tab;
+    if (current && (current.section.id === 'cases' || current.section.id === 'reviews')) {
+      current = items.find(({ section }) => section.id === tab) ?? current;
+    }
     for (const item of items) {
       if (item === current) item.link.setAttribute('aria-current', 'location');
       else item.link.removeAttribute('aria-current');
@@ -24,5 +29,6 @@ if (items.length) {
   };
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
+  addEventListener('storieschange', schedule);
   update();
 }

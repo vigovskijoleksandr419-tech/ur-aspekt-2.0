@@ -2,14 +2,12 @@
 import { getContent, illustrativeCases, shownCases } from '../i18n/content';
 import { pagePath, type Page } from '../i18n/paths';
 import CaseCard from './CaseCard.astro';
-import SectionHead from './SectionHead.astro';
 
 interface Props {
   page: Page;
-  /** Страница /cases/: все дела и заголовок первого уровня. */
-  full?: boolean;
 }
-const { page, full = false } = Astro.props;
+// Страница /cases/: все дела сеткой. На главной дела показывает Stories.
+const { page } = Astro.props;
 const { locale } = page;
 const { site } = getContent(locale);
 const { ui } = site;
@@ -24,24 +22,18 @@ const folded = real.length ? examples : [];
 const { title } = site.sections.cases;
 // Над вымышленными делами подпись «из практики» не выводим: вместо неё предупреждение о демо.
 const lead = demo ? undefined : onlyExamples ? ui.illustrationLead : site.sections.cases.lead;
-const limit = full ? 0 : 6;
-const heading = full ? 'h2' : 'h3';
 const home = pagePath({ ...page, type: 'home' });
 ---
 <section class="section cases" id="cases" aria-labelledby="cases-title">
   <div class="container">
     {demo && <p class="demo-notice">{ui.demoNotice}</p>}
-    {full ? (
-      <div class="section__head">
-        <p class="crumbs"><a href={home}>{ui.home}</a></p>
-        <h1 id="cases-title">{title}</h1>
-        {lead && <p class="section__lead">{lead}</p>}
-      </div>
-    ) : (
-      <SectionHead id="cases" title={title} lead={lead} />
-    )}
+    <div class="section__head">
+      <p class="crumbs"><a href={home}>{ui.home}</a></p>
+      <h1 id="cases-title">{title}</h1>
+      {lead && <p class="section__lead">{lead}</p>}
+    </div>
     {cases.length ? (
-      <div data-list data-limit={limit || undefined}>
+      <div data-list>
         <div class="filter" role="group" aria-label={ui.caseFilter} data-filter>
           {site.categories.map((cat) => (
             <button class="filter__button" type="button" data-category={cat.id} aria-pressed={cat.id === 'all' ? 'true' : 'false'}>
@@ -51,19 +43,14 @@ const home = pagePath({ ...page, type: 'home' });
         </div>
         <p class="visually-hidden" role="status" data-status data-label={onlyExamples ? ui.examplesShown : ui.casesShown}></p>
         <ul class="grid grid--3">
-          {cases.map((item, index) => (
-            <CaseCard item={item} locale={locale} heading={heading} listed hidden={limit > 0 && index >= limit} />
-          ))}
+          {cases.map((item) => <CaseCard item={item} locale={locale} heading="h2" listed />)}
         </ul>
         <p class="list__empty" data-empty hidden>{onlyExamples ? ui.examplesCategoryEmpty : ui.casesCategoryEmpty}</p>
-        {limit > 0 && cases.length > limit && (
-          <p class="list__more"><a class="btn" href={pagePath({ ...page, type: 'cases' })}>{ui.allCases}</a></p>
-        )}
       </div>
     ) : (
       <div class="card placeholder">
         <p>{ui.casesEmpty}</p>
-        <a class="btn btn--primary" href={full ? `${home}#contacts` : '#contacts'}>{ui.getConsult}</a>
+        <a class="btn btn--primary" href={`${home}#contacts`}>{ui.getConsult}</a>
       </div>
     )}
     {folded.length > 0 && (
@@ -74,7 +61,7 @@ const home = pagePath({ ...page, type: 'home' });
         </summary>
         <p class="section__lead">{ui.illustrationNote}</p>
         <ul class="grid grid--3">
-          {folded.map((item) => <CaseCard item={item} locale={locale} heading={heading} />)}
+          {folded.map((item) => <CaseCard item={item} locale={locale} heading="h2" />)}
         </ul>
       </details>
     )}
