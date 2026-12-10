@@ -106,7 +106,9 @@
   .member__role { color: var(--green); font-weight: 600; }
   @media (min-width: 600px) and (max-width: 899px) { .team__list { grid-template-columns: minmax(0, 26rem); } }
 
-  .reviews { background: var(--color-surface); }
+  .reviews, .principles { background: var(--color-surface); }
+  .principles .grid { gap: 2rem; }
+  .principle { border: 0; border-top: 4px solid var(--green); background: transparent; padding: 1.5rem 0 0; }
   .reviews .grid { gap: 2rem; }
   .review { border: 0; border-top: 4px solid var(--green); background: transparent; padding: 1.5rem 0 0; }
   .review blockquote p { font-size: 1.2rem; }

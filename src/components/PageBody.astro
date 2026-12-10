@@ -1,10 +1,12 @@
 ---
+import { publishedReviews } from '../i18n/content';
 import type { Page } from '../i18n/paths';
 import About from './About.astro';
 import Cases from './Cases.astro';
 import Contacts from './Contacts.astro';
 import Faq from './Faq.astro';
 import Hero from './Hero.astro';
+import Principles from './Principles.astro';
 import Process from './Process.astro';
 import Reviews from './Reviews.astro';
 import ServiceBody from './ServiceBody.astro';
@@ -21,7 +23,7 @@ interface Props {
   photoSizes?: string;
 }
 const { page, order = [], heroPhoto = false, photoSizes } = Astro.props;
-const sections = { services: Services, about: About, team: Team, process: Process, cases: Cases, reviews: Reviews, faq: Faq, contacts: Contacts };
+const sections = { services: Services, about: About, team: Team, process: Process, cases: Cases, reviews: publishedReviews(page.locale).length ? Reviews : Principles, faq: Faq, contacts: Contacts };
 ---
 {page.type === 'service' && <ServiceBody page={page} />}
 {(page.type === 'privacy' || page.type === 'thanks') && <TextBody page={page} />}

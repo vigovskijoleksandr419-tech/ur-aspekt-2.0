@@ -129,7 +129,9 @@ main:focus { outline: none; }
   .team__list > .member { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
 }
 .step__num { display: block; font-size: 1.75rem; font-weight: 700; }
-.case__tag, .review__tag { font-size: 0.85rem; color: var(--color-muted); }
+.case__tag { font-size: 0.85rem; color: var(--color-muted); }
+.review__meta { display: block; font-size: 0.85rem; font-weight: 400; color: var(--color-muted); }
+.principle p { margin: 0; }
 .review figure { margin: 0; }
 
 /* FAQ */

@@ -97,7 +97,10 @@
   .case__tag { color: var(--color-accent); font-weight: 700; }
   .case dd { color: var(--color-muted); }
 
-  .reviews { background: var(--color-surface); }
+  .reviews, .principles { background: var(--color-surface); }
+  .principles .grid { gap: 1.25rem; }
+  .principle { border: 0; border-radius: 1.5rem; background: #fff; padding: 2rem; }
+  .principle p { color: var(--color-muted); }
   .reviews .grid { gap: 1.25rem; }
   .review { border: 0; border-radius: 1.5rem; background: #fff; padding: 2rem; }
   .review blockquote p { font-size: 1.2rem; font-weight: 600; line-height: 1.5; }

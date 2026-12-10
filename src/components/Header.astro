@@ -1,7 +1,7 @@
 ---
 import Menu from '@lucide/astro/icons/menu';
 import X from '@lucide/astro/icons/x';
-import { getContent, telHref } from '../i18n/content';
+import { getContent, publishedReviews, telHref } from '../i18n/content';
 import { pagePath, type Page } from '../i18n/paths';
 import LangSwitch from './LangSwitch.astro';
 import Logo from './Logo.astro';
@@ -14,7 +14,8 @@ interface Props {
 }
 const { page, logoTone, order } = Astro.props;
 const { site, contacts } = getContent(page.locale);
-const nav = order ? order.flatMap((id) => site.nav.filter((item) => item.id === id)) : site.nav;
+const hasReviews = publishedReviews(page.locale).length > 0;
+const nav = (order ? order.flatMap((id) => site.nav.filter((item) => item.id === id)) : site.nav).filter((item) => item.id !== 'reviews' || hasReviews);
 const home = pagePath({ ...page, type: 'home' });
 const base = page.type === 'home' ? '' : home;
 const contactsHref = page.type === 'home' || page.type === 'service' ? '#contacts' : `${home}#contacts`;

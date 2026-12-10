@@ -1,12 +1,14 @@
 ---
-import { getContent } from '../i18n/content';
+import { getContent, publishedReviews } from '../i18n/content';
 import type { Page } from '../i18n/paths';
 import SectionHead from './SectionHead.astro';
 
 interface Props {
   page: Page;
 }
-const { site, reviews } = getContent(Astro.props.page.locale);
+const { locale } = Astro.props.page;
+const { site } = getContent(locale);
+const reviews = publishedReviews(locale);
 ---
 <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
   <div class="container">
@@ -15,9 +17,11 @@ const { site, reviews } = getContent(Astro.props.page.locale);
       {reviews.map((review) => (
         <li class="card review">
           <figure>
-            <p class="review__tag">{review.tag}</p>
             <blockquote><p>{review.text}</p></blockquote>
-            <figcaption>{review.author}</figcaption>
+            <figcaption>
+              {review.name}
+              <span class="review__meta">{review.service}, <time datetime={review.date}>{new Date(review.date).toLocaleDateString(locale === 'uk' ? 'uk-UA' : 'ru-RU')}</time></span>
+            </figcaption>
           </figure>
         </li>
       ))}

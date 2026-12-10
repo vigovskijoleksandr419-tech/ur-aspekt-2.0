@@ -1,0 +1,24 @@
+---
+// Стоит на месте отзывов, пока нет ни одного настоящего.
+import { getContent } from '../i18n/content';
+import type { Page } from '../i18n/paths';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  page: Page;
+}
+const { site } = getContent(Astro.props.page.locale);
+---
+<section class="section principles" id="principles" aria-labelledby="principles-title">
+  <div class="container">
+    <SectionHead id="principles" title={site.principles.title} />
+    <ul class="grid grid--3">
+      {site.principles.items.map((item) => (
+        <li class="card principle">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

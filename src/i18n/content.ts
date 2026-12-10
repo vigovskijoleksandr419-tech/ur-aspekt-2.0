@@ -31,13 +31,27 @@ const localize = <T>(value: T, locale: Locale): Localized<T> => {
   return value as Localized<T>;
 };
 
-const raw = { site, services, team, faq, reviews, contacts };
+/** Запись reviews.json. Пока файл пуст, TypeScript не может вывести поля сам. */
+type Text = string | { uk: string; ru: string };
+export interface ReviewEntry {
+  name: Text;
+  service: Text;
+  text: Text;
+  date: string;
+  consent: boolean;
+  verified: boolean;
+}
+
+const raw = { site, services, team, faq, reviews: reviews as ReviewEntry[], contacts };
 const cache = new Map<Locale, Localized<typeof raw>>();
 
 export const getContent = (locale: Locale) => {
   if (!cache.has(locale)) cache.set(locale, localize(raw, locale));
   return cache.get(locale)!;
 };
+
+/** Публикуются только проверенные отзывы с согласия клиента. */
+export const publishedReviews = (locale: Locale) => getContent(locale).reviews.filter((r) => r.verified === true && r.consent === true);
 
 export type Service = ReturnType<typeof getContent>['services'][number];
 

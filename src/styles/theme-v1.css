@@ -106,7 +106,10 @@
   .case h3 { text-align: center; padding-bottom: 1rem; border-bottom: 1px solid var(--color-line); }
   .case dt { color: var(--green-ink); }
 
-  .reviews { background: var(--parchment); }
+  .reviews, .principles { background: var(--parchment); }
+  .principles .grid { gap: 1.5rem; text-align: center; }
+  .principle { padding: 2.25rem 2rem; background: #fff; border: 1px solid var(--color-line); outline: 1px solid var(--color-line); outline-offset: -7px; }
+  .principle h3 { padding-bottom: 1rem; border-bottom: 1px solid var(--color-line); }
   .reviews .grid { gap: 3rem; text-align: center; }
   .review { border: 0; background: transparent; padding: 0; }
   .review blockquote p { font-family: var(--font-display); font-style: italic; font-size: 1.45rem; line-height: 1.45; }
