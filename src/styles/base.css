@@ -263,9 +263,8 @@ main:focus { outline: none; }
   .widget__toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .widget__list { position: absolute; left: 0; bottom: calc(100% + 0.5rem); width: min(17rem, 100vw - 2rem); max-height: 70dvh; overflow-y: auto; padding: 0.5rem !important; border: 1px solid var(--color-line); background: var(--color-bg); color: var(--color-text); box-shadow: 0 8px 30px rgb(0 0 0 / 0.2); }
-.widget__list a, .widget__empty { display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem; padding: 0.25rem 0.5rem; text-decoration: none; }
+.widget__list a { display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem; padding: 0.25rem 0.5rem; text-decoration: none; }
 .widget__list a:hover { background: var(--color-surface); }
-.widget__empty { color: var(--color-muted); }
 .to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--color-line); border-radius: 50%; background: var(--color-bg); color: var(--color-text); box-shadow: 0 4px 14px rgb(0 0 0 / 0.15); }
 .to-top[data-hidden] { visibility: hidden; }
 

@@ -4,7 +4,7 @@ import Mail from '@lucide/astro/icons/mail';
 import MessageCircle from '@lucide/astro/icons/message-circle';
 import Phone from '@lucide/astro/icons/phone';
 import Send from '@lucide/astro/icons/send';
-import { getContent, telHref, type Locale } from '../i18n/content';
+import { getContent, isFilled, telHref, type Locale } from '../i18n/content';
 
 interface Props {
   locale: Locale;
@@ -14,7 +14,7 @@ const { ui } = site;
 const messengers = [
   { label: 'Viber', url: contacts.messengers.viber, Icon: MessageCircle },
   { label: 'Telegram', url: contacts.messengers.telegram, Icon: Send },
-];
+].filter(({ url }) => isFilled(url));
 ---
 <details class="widget" data-widget>
   <summary class="widget__toggle">
@@ -27,9 +27,7 @@ const messengers = [
     ))}
     {messengers.map(({ label, url, Icon }) => (
       <li>
-        {url
-          ? <a href={url}><Icon class="icon" aria-hidden="true" /><span>{label}</span></a>
-          : <span class="widget__empty"><Icon class="icon" aria-hidden="true" /><span>{label}: [ЗАПОЛНИТЬ]</span></span>}
+        <a href={url}><Icon class="icon" aria-hidden="true" /><span>{label}</span></a>
       </li>
     ))}
     <li><a href={`mailto:${contacts.email}`}><Mail class="icon" aria-hidden="true" /><span>{ui.writeEmail}</span></a></li>
