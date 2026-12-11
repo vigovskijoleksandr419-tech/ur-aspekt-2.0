@@ -134,6 +134,9 @@
 
   .service-page { padding-top: 2rem; }
   .crumbs { font-size: 0.9rem; color: var(--color-muted); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .crumbs li + li::before { content: '/'; margin-right: 0.5rem; }
+  .crumbs a { display: inline-block; padding-block: 0.5rem; }
   .service-page__layout { gap: 4rem; }
   .service-page__head { margin-block: 2.5rem; }
   .service-page__head .service__icon { width: 5rem; height: 5rem; background: var(--tint); color: var(--color-accent); }

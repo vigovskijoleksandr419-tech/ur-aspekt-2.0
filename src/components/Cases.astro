@@ -1,6 +1,7 @@
 ---
 import { getContent, illustrativeCases, shownCases } from '../i18n/content';
 import { pagePath, type Page } from '../i18n/paths';
+import Breadcrumbs from './Breadcrumbs.astro';
 import CaseCard from './CaseCard.astro';
 
 interface Props {
@@ -28,7 +29,7 @@ const home = pagePath({ ...page, type: 'home' });
   <div class="container">
     {demo && <p class="demo-notice">{ui.demoNotice}</p>}
     <div class="section__head">
-      <p class="crumbs"><a href={home}>{ui.home}</a></p>
+      <Breadcrumbs page={page} />
       <h1 id="cases-title">{title}</h1>
       {lead && <p class="section__lead">{lead}</p>}
     </div>

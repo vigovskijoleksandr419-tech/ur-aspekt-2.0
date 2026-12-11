@@ -1,0 +1,22 @@
+---
+import { getContent } from '../i18n/content';
+import { crumbsFor } from '../i18n/crumbs';
+import type { Page } from '../i18n/paths';
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+const crumbs = crumbsFor(page);
+---
+<nav class="crumbs" aria-label={getContent(page.locale).site.ui.breadcrumbs}>
+  <ol>
+    {crumbs.map((crumb, index) => (
+      <li>
+        {index === crumbs.length - 1
+          ? <span aria-current="page">{crumb.name}</span>
+          : <a href={crumb.href}>{crumb.name}</a>}
+      </li>
+    ))}
+  </ol>
+</nav>

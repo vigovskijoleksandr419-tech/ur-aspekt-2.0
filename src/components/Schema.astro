@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import { SITE_URL } from '../i18n/config.mjs';
 import { getContent, publishedReviews, telNumber } from '../i18n/content';
 import { photos, type PhotoId } from '../i18n/photos';
+import { crumbsFor } from '../i18n/crumbs';
 import { pagePath, type Page } from '../i18n/paths';
 
 interface Props {
@@ -60,6 +61,14 @@ const aggregate = ratings.length
   ? { ...rating(Number((ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1))), '@type': 'AggregateRating', ratingCount: ratings.length }
   : undefined;
 
+const crumbs = crumbsFor(Astro.props.page);
+const breadcrumbs = crumbs.length > 1
+  ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: abs(crumb.href) })),
+    }]
+  : [];
+
 const graph = [
   {
     '@type': 'LegalService',
@@ -79,6 +88,7 @@ const graph = [
     aggregateRating: aggregate,
   },
   ...people,
+  ...breadcrumbs,
   ...reviewSchema,
 ];
 const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
